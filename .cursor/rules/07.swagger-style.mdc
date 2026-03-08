@@ -1,0 +1,437 @@
+---
+name: swagger-style
+description: Swagger/OpenAPI Style Guide
+globs: ["**/*.yaml", "**/*.yml", "swagger.yaml"]
+alwaysApply: false
+---
+# Swagger/OpenAPI Style Guide
+
+## General Principles
+- Use **OpenAPI 3.0.3** specification
+- Always validate YAML syntax before committing
+- Use consistent indentation (2 spaces)
+- Follow RESTful API conventions
+- Document all endpoints with clear descriptions
+
+## File Structure
+```yaml
+openapi: 3.0.3
+info:
+  title: Fast Doctor API
+  version: 1.0.0
+  description: Health assessment and chat API
+
+servers:
+  - url: http://localhost:8000
+    description: Development server
+
+paths:
+  /api/endpoint:
+    get:
+      tags: [TagName]
+      summary: Brief description
+      description: Detailed description
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseSchema'
+
+components:
+  schemas: {}
+  responses: {}
+  securitySchemes: {}
+```
+
+## Response Definitions
+
+### ✅ CORRECT - Use $ref for reusable responses
+```yaml
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/SuccessResponse'
+  '401':
+    $ref: '#/components/responses/Unauthorized'
+  '403':
+    $ref: '#/components/responses/Forbidden'
+  '500':
+    $ref: '#/components/responses/InternalServerError'
+```
+
+### ❌ WRONG - Avoid duplicate responses
+```yaml
+responses:
+  '401':
+    $ref: '#/components/responses/Unauthorized'
+  '500':
+    $ref: '#/components/responses/InternalServerError'
+    description: Unauthorized - Missing token  # ← DUPLICATE CONTENT
+  '403':
+    description: Forbidden - User access denied  # ← INCONSISTENT
+  '500':
+    description: Internal server error  # ← DUPLICATE 500
+```
+
+## Common Response Schemas
+
+### Standard Responses
+```yaml
+components:
+  responses:
+    Unauthorized:
+      description: Unauthorized - Missing or invalid JWT token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    
+    Forbidden:
+      description: Forbidden - User does not have permission
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    
+    BadRequest:
+      description: Bad request - Invalid input data
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+```
+
+### Error Response Schema
+```yaml
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              example: "VALIDATION_ERROR"
+            message:
+              type: string
+              example: "Invalid input data"
+            timestamp:
+              type: string
+              format: date-time
+              example: "2025-08-27T08:21:57.113Z"
+      required:
+        - success
+        - error
+```
+
+## Request/Response Schemas
+
+### ✅ CORRECT - Use proper schema references
+```yaml
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/RequestSchema'
+
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/ResponseSchema'
+```
+
+### Schema Definition Best Practices
+```yaml
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        email:
+          type: string
+          format: email
+          example: "user@example.com"
+        full_name:
+          type: string
+          example: "John Doe"
+        username:
+          type: string
+          example: "johndoe"
+        created_at:
+          type: string
+          format: date-time
+          example: "2025-01-01T00:00:00Z"
+      required:
+        - id
+        - email
+```
+
+## Parameter Definitions
+
+### Path Parameters
+```yaml
+parameters:
+  - name: userId
+    in: path
+    required: true
+    schema:
+      type: integer
+    description: User ID
+    example: 1
+```
+
+### Query Parameters
+```yaml
+parameters:
+  - name: limit
+    in: query
+    required: false
+    schema:
+      type: integer
+      default: 10
+      minimum: 1
+      maximum: 100
+    description: Number of items to return
+    example: 20
+```
+
+### Header Parameters
+```yaml
+parameters:
+  - name: Authorization
+    in: header
+    required: true
+    schema:
+      type: string
+    description: JWT token (Bearer {token})
+    example: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+```
+
+## Security Definitions
+
+### JWT Authentication
+```yaml
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for authentication
+
+security:
+  - bearerAuth: []
+```
+
+## Tags and Organization
+
+### ✅ CORRECT - Use consistent tags
+```yaml
+tags:
+  - name: Authentication
+    description: User authentication and authorization
+  - name: Assessments
+    description: Health assessment management
+  - name: Chat
+    description: AI chat functionality
+  - name: Notifications
+    description: Push notification management
+  - name: Users
+    description: User management
+```
+
+## Validation Checklist
+
+### Before Committing Swagger Changes:
+- [ ] **No duplicate response codes** (e.g., multiple 500 responses)
+- [ ] **No duplicate content** (e.g., description + $ref for same response)
+- [ ] **Consistent $ref usage** (use $ref for reusable components)
+- [ ] **Valid YAML syntax** (check with YAML validator)
+- [ ] **All schemas referenced exist** (no broken $ref)
+- [ ] **Proper indentation** (2 spaces, not tabs)
+- [ ] **Complete parameter documentation** (name, type, required, example)
+- [ ] **Security schemes defined** (for protected endpoints)
+
+## Common Errors to Avoid
+
+### ❌ DUPLICATE RESPONSES
+```yaml
+responses:
+  '500':
+    $ref: '#/components/responses/InternalServerError'
+  '500':  # ← DUPLICATE!
+    description: Server error
+```
+
+### ❌ MIXED REFERENCE STYLES
+```yaml
+responses:
+  '401':
+    $ref: '#/components/responses/Unauthorized'
+  '403':
+    description: Forbidden  # ← INCONSISTENT!
+```
+
+### ❌ MISSING SCHEMAS
+```yaml
+responses:
+  '200':
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/NonExistentSchema'  # ← BROKEN REF!
+```
+
+### ❌ INVALID YAML
+```yaml
+responses:
+  '200':
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            data: string  # ← MISSING INDENTATION!
+```
+
+## Testing Swagger
+
+### Local Validation
+```bash
+# Install swagger-cli
+npm install -g @apidevtools/swagger-cli
+
+# Validate swagger.yaml
+swagger-cli validate swagger.yaml
+
+# Serve Swagger UI locally
+swagger-cli serve swagger.yaml
+```
+
+### Online Validators
+- [Swagger Editor](https://editor.swagger.io/)
+- [OpenAPI Validator](https://apitools.dev/openapi-validator/)
+
+## Tránh Lỗi Cấu Trúc
+
+### ✅ CORRECT - Phân tích cấu trúc file trước khi thêm mới
+```yaml
+# Trước khi thêm mới, kiểm tra xem các section chính đã tồn tại chưa
+# Các section chính của OpenAPI 3.0.3 bao gồm:
+openapi: 3.0.3
+info:
+  # info details
+servers:
+  # servers details
+paths:
+  # paths details
+components:  # CHỈ CÓ MỘT components section trong file
+  schemas:
+    # schemas details
+  responses:
+    # responses details
+  securitySchemes:
+    # security details
+tags:
+  # tags details
+```
+
+### ❌ WRONG - Tạo thêm section trùng lặp
+```yaml
+paths:
+  # paths details
+
+components:  # components section đầu tiên
+  schemas:
+    # schemas details
+
+# Nhiều code ở giữa...
+
+components:  # KHÔNG ĐƯỢC tạo components section thứ hai! ← LỖI TRÙNG LẬP KEY
+  securitySchemes:
+    # security details
+```
+
+### ✅ CORRECT - Thêm mới vào section đã tồn tại
+```yaml
+# Khi cần thêm schema mới, tìm đến components.schemas hiện có
+components:
+  schemas:
+    ExistingSchema1:
+      # schema details
+    ExistingSchema2:
+      # schema details
+    NewSchema:  # Thêm schema mới vào đây
+      type: object
+      properties:
+        # new properties
+```
+
+## Best Practices
+
+1. **Đọc toàn bộ cấu trúc file** - Trước khi thêm mới, đảm bảo hiểu rõ cấu trúc hiện tại
+2. **Không tạo section trùng lặp** - Không thêm `components:`, `paths:`, `tags:` mới khi đã tồn tại
+3. **Sử dụng công cụ kiểm tra YAML** - Kiểm tra lỗi cú pháp trước khi commit
+4. **Use $ref for reusable components** - Don't repeat response definitions
+5. **Consistent naming** - Use PascalCase for schemas, camelCase for properties
+6. **Complete examples** - Provide realistic example data
+7. **Clear descriptions** - Explain what each endpoint does
+8. **Proper error handling** - Document all possible error responses
+9. **Version control** - Track changes to API documentation
+10. **Regular validation** - Validate YAML before committing
+
+## Quick Reference
+
+### Response Status Codes
+- `200` - Success
+- `201` - Created
+- `400` - Bad Request
+- `401` - Unauthorized
+- `403` - Forbidden
+- `404` - Not Found
+- `422` - Validation Error
+- `500` - Internal Server Error
+
+### Data Types
+- `string` - Text data
+- `integer` - Whole numbers
+- `number` - Decimal numbers
+- `boolean` - True/false
+- `array` - Lists
+- `object` - Complex objects
+- `date-time` - ISO 8601 timestamps
+- `email` - Email addresses
+- `uuid` - Unique identifiers

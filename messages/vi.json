@@ -1,0 +1,22 @@
+{
+  "common": {
+    "title": "Block Khoa Hoc",
+    "description": "Giải mã thế giới phức tạp bằng ngôn ngữ IT",
+    "welcome": "Chào mừng",
+    "loading": "Đang tải...",
+    "error": "Lỗi",
+    "success": "Thành công"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "posts": "Bài viết",
+    "about": "Giới thiệu",
+    "language": "Ngôn ngữ"
+  },
+  "home": {
+    "title": "Block Khoa Hoc",
+    "subtitle": "Blog Platform - Đang trong quá trình phát triển",
+    "description": "🚀 Next.js 14 + TypeScript + Tailwind CSS"
+  }
+}
+

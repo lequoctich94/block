@@ -1,0 +1,140 @@
+---
+alwaysApply: true
+---
+
+# Coding Guidelines for AI Cursor (Chat AI Elan)
+
+## General
+- Use TypeScript for all code (frontend & backend)
+- Use English for code, comments, and documentation
+- Always declare types for variables, functions, API input/output
+- Do not use `any`
+- Use Prettier and ESLint for formatting
+- No TODO, console.log, or commented-out code in commits
+
+## Directory Structure
+- Frontend: src/app/, src/components/, src/components/ui/, src/config/, src/lib/, src/types/
+- Backend: src/api/, src/services/, src/workflows/, src/types/, src/socket/
+
+## Naming
+- PascalCase for classes, React components
+- camelCase for variables, functions, props
+- kebab-case for file and folder names
+- UPPERCASE_SNAKE_CASE for environment variables
+
+## Functions & Logic
+- Functions must be short, single-purpose (<20 lines)
+- Use async/await, no callback style
+- All async functions must have try/catch
+- Use early return, avoid deep nesting
+- Input/output must have explicit types
+
+## Data & API
+- Validate all input data at controller (backend) or before request (frontend)
+- Do not log sensitive data
+- Store config, API keys, endpoints in config files or environment variables
+- API must return clear error codes and messages
+
+## AI/LLM
+- Prompts must be clear, specific, and require JSON output if needed
+- Prompt logic must be in src/workflows/ (backend) or src/lib/ (frontend)
+- Handle invalid AI output and implement retry if needed
+- Never hardcode API keys or prompts in public code
+
+## Security
+- Sanitize all user input (frontend & backend)
+- Never use dangerouslySetInnerHTML unless sanitized
+- Use dotenv for environment variables
+- Validate file uploads (audio): type, size, duration
+- Log requests, responses, errors (no sensitive data)
+- Follow OWASP Top 10 for API security
+
+## Testing
+- Write unit tests for backend services and APIs
+- Minimum 70% coverage for backend
+- Test main UI/UX flows on mobile, desktop, WebView
+
+## UI/UX & Styling
+- Use Tailwind CSS and Shadcn UI for all frontend styling
+- Follow workspace FE Renewal Styling Guide
+- Responsive, mobile-first, optimized for WebView
+- Ensure accessibility: alt text, heading hierarchy, focus indicator
+
+## Integration
+- Use localStorage with key 'userInfo' for Flutter-WebView integration
+- Never store sensitive data in localStorage
+- Frontend must validate user info from localStorage before use
+
+## Documentation
+- Update README and docs when changing specs, API, or workflow
+
+# End of rules for AI Cursor
+
+# Coding Guidelines for AI Cursor (Chat AI Elan)
+
+## General
+- Use TypeScript for all code (frontend & backend)
+- Use English for code, comments, and documentation
+- Always declare types for variables, functions, API input/output
+- Do not use `any`
+- Use Prettier and ESLint for formatting
+- No TODO, console.log, or commented-out code in commits
+
+## Directory Structure
+- Frontend: src/app/, src/components/, src/components/ui/, src/config/, src/lib/, src/types/
+- Backend: src/api/, src/services/, src/workflows/, src/types/, src/socket/
+
+## Naming
+- PascalCase for classes, React components
+- camelCase for variables, functions, props
+- kebab-case for file and folder names
+- UPPERCASE_SNAKE_CASE for environment variables
+
+## Functions & Logic
+- Functions must be short, single-purpose (<20 lines)
+- Use async/await, no callback style
+- All async functions must have try/catch
+- Use early return, avoid deep nesting
+- Input/output must have explicit types
+
+## Data & API
+- Validate all input data at controller (backend) or before request (frontend)
+- Do not log sensitive data
+- Store config, API keys, endpoints in config files or environment variables
+- API must return clear error codes and messages
+
+## AI/LLM
+- Prompts must be clear, specific, and require JSON output if needed
+- Prompt logic must be in src/workflows/ (backend) or src/lib/ (frontend)
+- Handle invalid AI output and implement retry if needed
+- Never hardcode API keys or prompts in public code
+
+## Security
+- Sanitize all user input (frontend & backend)
+- Never use dangerouslySetInnerHTML unless sanitized
+- Use dotenv for environment variables
+- Validate file uploads (audio): type, size, duration
+- Log requests, responses, errors (no sensitive data)
+- Follow OWASP Top 10 for API security
+
+## Testing
+- Write unit tests for backend services and APIs
+- Minimum 70% coverage for backend
+- Test main UI/UX flows on mobile, desktop, WebView
+
+## UI/UX & Styling
+- Use Tailwind CSS and Shadcn UI for all frontend styling
+- Follow workspace FE Renewal Styling Guide
+- Responsive, mobile-first, optimized for WebView
+- Ensure accessibility: alt text, heading hierarchy, focus indicator
+
+## Integration
+- Use localStorage with key 'userInfo' for Flutter-WebView integration
+- Never store sensitive data in localStorage
+- Frontend must validate user info from localStorage before use
+
+## Documentation
+- Update README and docs when changing specs, API, or workflow
+
+# End of rules for AI Cursor
+

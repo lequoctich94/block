@@ -1,0 +1,74 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Node.js Backend Coding Rules
+
+## General Principles
+- Use **TypeScript** for all backend code. Do not use plain JavaScript.
+- Prefer popular frameworks: **Express** (default), **Fastify**, or **NestJS** (only if required).
+- Organize code by clear layers: **controller** (route handler), **service** (business logic), **model** (data/schema), **middleware** (cross-cutting concerns), **utils/helpers** (utility functions).
+- Never put complex logic in controllers; always delegate to services.
+- Use **kebab-case** for file/folder names, **PascalCase** for classes, **camelCase** for variables/functions.
+- Use **dotenv** for environment variables. Never hardcode secrets or keys.
+
+## Type Safety & Validation
+- All endpoints must declare explicit input/output types using TypeScript `interface` or `type`.
+- Never use `any`. Always define specific types.
+- Validate all input data at the controller or middleware layer. Return clear error messages for invalid input.
+- Use libraries like **joi**, **zod**, or **class-validator** for schema validation.
+
+## Async & Error Handling
+- Use **async/await** for all asynchronous code. Avoid callbacks unless required by a library.
+- All async functions must have `try/catch` blocks. Log errors fully; never allow uncaught exceptions.
+- Implement robust error handling and return meaningful error responses (with status codes).
+
+## Security
+- Use standard security libraries: **bcrypt** (password hashing), **helmet** (HTTP headers), **cors** (CORS), **joi/zod/class-validator** (input validation).
+- Never log sensitive data (passwords, tokens, etc.).
+- Follow **OWASP Top 10** security best practices for APIs.
+- Sanitize all user input to prevent injection attacks.
+
+## Configuration & Logging
+- Separate all config (DB, API keys, etc.) into config files or environment variables.
+- Use structured logging (e.g., **winston**, **pino**). Log requests, responses, and errors.
+- Do not leave `console.log`, TODOs, or commented-out code in production.
+
+## Testing
+- Write **unit tests** for services and controllers. Minimum 70% code coverage.
+- Use testing frameworks like **Jest** or **Mocha**.
+
+## Project Hygiene
+- Keep code clean and well-documented. Use English for all code, comments, and documentation.
+- Remove all unused code, comments, and debug statements before committing.
+- Use Prettier and ESLint for code formatting and linting.
+
+## Example Structure
+```
+backend/
+├── controllers/
+│   └── user.controller.ts
+├── services/
+│   └── user.service.ts
+├── models/
+│   └── user.model.ts
+├── middlewares/
+│   └── auth.middleware.ts
+├── utils/
+│   └── hash.util.ts
+├── config/
+│   └── db.config.ts
+├── routes/
+│   └── user.route.ts
+├── app.ts
+└── ...
+```
+
+## Commit & Review
+- All code must be reviewed before merging.
+- Ensure all rules above are followed in every PR.
+description:
+globs:
+alwaysApply: false
+---

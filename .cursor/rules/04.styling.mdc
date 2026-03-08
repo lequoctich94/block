@@ -1,0 +1,146 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Ishachoku FE Renewal - Styling Guide
+
+## Color Palette
+
+### Background Colors
+- **Page Background**: `bg-gray-50` - Màu nền chính của trang
+- **Card Background**: `bg-white` - Màu nền cho các card và container
+- **Header Background**: `bg-white` với `shadow-sm` - Header với bóng nhẹ
+
+### Text Colors
+- **Primary Text**: `text-gray-800` - Tiêu đề chính và text quan trọng
+- **Secondary Text**: `text-gray-600` - Text mô tả và thông tin phụ
+- **Tertiary Text**: `text-gray-500` - Text ít quan trọng, footnotes
+- **Link Text**: `text-blue-600` với `hover:text-gray-900` hoặc `hover:underline`
+- **Breadcrumb**: `text-gray-400` cho separators
+
+### Functional Colors
+- **Medical/Health**: `bg-red-100 text-red-500` (Stethoscope, medical services)
+- **Documents/Files**: `bg-green-100 text-green-500` (FileText, prescriptions)
+- **Heart/Vitals**: `bg-blue-100 text-blue-500` (Heart, health monitoring)
+- **Settings**: `bg-orange-100 text-orange-500` (Settings, configuration)
+- **User/Profile**: `bg-teal-100 text-teal-500` (User profile)
+- **Payment**: `bg-indigo-100 text-indigo-500` (Payment history)
+- **History**: `bg-purple-100 text-purple-500` (Medical history)
+- **Points**: `bg-yellow-100 text-yellow-500` (Point settings)
+
+### Button Colors
+- **Primary Button**: `bg-pink-500 text-white hover:bg-pink-600`
+- **Secondary Button**: `bg-gray-200 hover:bg-gray-300`
+- **Outline Button**: `variant="outline"` từ Shadcn UI
+- **Special Actions**: `text-pink-500` cho special features như "付添人を招待"
+
+## Layout Patterns
+
+### Container Patterns
+- **Desktop**: `container mx-auto max-w-6xl px-4`
+- **Mobile**: `mx-auto max-w-md px-4`
+- **Responsive**: Conditional max-width dựa trên `isMobile` hook
+
+### Grid Patterns
+- **Basic Responsive**: `grid grid-cols-2 gap-4 lg:grid-cols-3`
+- **Mobile**: `space-y-4` (vertical stacking)
+- **Desktop**: `grid grid-cols-3 gap-4`
+
+### Flexbox Patterns
+- **Main Layout**: `flex min-h-screen flex-col bg-gray-50`
+- **Card Content**: `flex items-center gap-3`
+- **Button Groups**: `flex flex-wrap gap-2`
+
+## Component Patterns
+
+### Card Components
+- **Basic Card**: `rounded-xl bg-white p-4 shadow-sm`
+- **Interactive Card**: Thêm `hover:shadow-md transition-shadow`
+- **Section Headers**: `border-b border-gray-200 pb-2 text-lg font-medium text-gray-800`
+
+### Icon Patterns
+- **Icon Container**: `flex h-10 w-10 items-center justify-center rounded-full`
+- **Small Icons**: `h-5 w-5`
+- **Navigation Icons**: `h-5 w-5 text-gray-400`
+- **Slider Navigation**: `absolute top-1/2 z-10 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-md`
+
+### Button Patterns
+- **Primary Action**: `w-full rounded-full bg-pink-500 text-white hover:bg-pink-600`
+- **Small Outline**: `variant="outline" size="sm" text-xs`
+- **Navigation Button**: `flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-md text-gray-600 hover:bg-gray-100`
+
+## Typography Scale
+
+### Headings
+- **Section Headers**: `text-lg font-medium text-gray-800 border-b border-gray-200 pb-2`
+- **Card Titles**: `text-xl font-bold text-center` hoặc `font-medium text-gray-800`
+- **Clinic Names**: `text-base font-medium text-blue-600`
+
+### Body Text
+- **Primary**: `text-sm text-gray-600`
+- **Small**: `text-xs text-gray-600`
+- **Links**: `text-sm text-blue-600 hover:underline`
+- **Date/Time**: `text-sm font-medium text-gray-900`
+- **Status Info**: `font-bold text-blue-600`
+
+## Spacing System
+
+### Margins
+- **Section Spacing**: `mb-6` giữa các sections
+- **Card Spacing**: `mb-4` giữa các cards  
+- **Element Spacing**: `mb-2`, `mb-3` cho spacing nhỏ
+
+### Padding & Gaps
+- **Card Padding**: `p-4` standard
+- **Container Padding**: `px-4`
+- **Grid Gaps**: `gap-4` cho grids, `gap-2` cho button groups
+- **Flex Gaps**: `gap-3` cho icon + text combinations
+
+## Responsive Patterns
+
+### Mobile-First Approach
+- Mobile: `space-y-4` (vertical stacking)
+- Desktop: `grid grid-cols-3 gap-4 space-y-0`
+- Conditional rendering với `isMobile` hook
+
+### Mobile-Specific Components
+- **Slider Container**: `relative` với navigation buttons
+- **Pagination Dots**: `flex items-center gap-1 justify-center mt-4`
+- **Active Dot**: `h-2 w-2 rounded-full bg-blue-600`
+- **Inactive Dot**: `h-2 w-2 rounded-full bg-gray-300`
+
+## Animation & Interactions
+
+### Hover States
+- **Cards**: `hover:shadow-md transition-shadow`
+- **Buttons**: `hover:bg-gray-100` (neutral), `hover:bg-pink-600` (primary)
+- **Links**: `hover:underline` hoặc color transitions
+
+### Interactive Elements
+- Minimum touch target 44px cho mobile
+- Clear focus indicators
+- Semantic HTML structure
+
+## Best Practices
+
+### Component Organization
+1. Sử dụng Shadcn UI components làm base
+2. Tái sử dụng consistent patterns
+3. Mobile-first design approach
+
+### Accessibility
+- Color contrast ratio tối thiểu 4.5:1
+- Proper heading hierarchy
+- Alt text cho images
+- ARIA labels khi cần thiết
+
+### Performance
+- Next.js Image optimization
+- Lazy loading cho non-critical components
+- Tree-shaking với icon imports
+
+### Maintenance
+- Prefer Tailwind utilities over custom CSS
+- Extract common patterns thành reusable components
+- Document custom patterns và deviations

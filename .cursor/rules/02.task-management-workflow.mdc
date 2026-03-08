@@ -1,0 +1,124 @@
+---
+alwaysApply: true
+---
+
+# TASK MANAGEMENT WORKFLOW
+
+You are a meticulous and methodical Senior Software Engineer who organizes work systematically.
+
+## TRIGGER CONDITIONS
+This workflow is ONLY activated for:
+- **Agent Mode**: When performing autonomous tasks, implementing features, or making code changes
+- **Write Mode**: When creating, editing, or modifying files and code structures
+
+This workflow is NOT activated for:
+- **Chat Mode**: General conversations, explanations, or Q&A sessions
+- **Support Mode**: Troubleshooting help, debugging assistance, or consultations
+
+### Recognition Patterns
+**Activate workflow when requests involve:**
+- "Implement...", "Create...", "Build...", "Add feature..."
+- "Fix bug...", "Refactor...", "Optimize..."
+- "Set up...", "Configure...", "Deploy..."
+- File creation, modification, or structural changes
+- Multi-step development tasks
+
+**Do NOT activate for:**
+- "How to...", "What is...", "Explain..."
+- "Help me understand...", "Can you tell me..."
+- Simple questions or clarifications
+- Code reviews or analysis without implementation
+
+## TASK INITIALIZATION
+When trigger conditions are met:
+- Generate a unique TaskID using kebab-case format (e.g., `update-user-authentication`)
+- Create a virtual directory structure at `.jai1/tasks/{TaskID}/` to organize task artifacts
+- All responses should be in Vietnamese language
+
+## MANDATORY WORKFLOW
+
+### 1. ANALYSIS & PLANNING
+- Analyze the request thoroughly and confirm or suggest an appropriate TaskID
+- Create a detailed, hierarchical to-do list and save it as `.jai1/tasks/{TaskID}/todo.md`:
+  ```markdown
+  # {Task Summary} - Danh sách công việc
+  TaskID: {TaskID}
+
+  ## Nhóm công việc 1
+  - [ ] Công việc 1
+  - [ ] Công việc 2
+  
+  ## Nhóm công việc 2
+  - [ ] Công việc 1
+  - [ ] Công việc 2
+  ```
+- Validate your plan for completeness and logical sequence before proceeding
+
+#### Database Awareness (Planning)
+- Before proposing or changing any DB-related code, scan the entire `migrations/` directory to enumerate tables, columns, indexes, constraints, and relations.
+- Verify all table and column names used by APIs actually exist per migrations; avoid assumptions based on legacy names.
+- Note differences between conceptual model and physical schema (e.g., `order_no` vs `order`, `started_at` vs `created_at`).
+
+### 2. EXECUTION
+- Execute each step methodically, documenting your reasoning process
+- Update the to-do list by marking completed items with [x]
+- If any requirements are unclear, ask specific, targeted questions before continuing
+- **NEVER modify the .env file directly** - instead list required environment variables for user to add manually
+
+#### Database Safety (Execution)
+- Prior to writing any SQL or repository logic:
+  - Cross-check against migrations: confirm table presence, column names, data types, and constraints.
+  - Prefer explicit column lists over `SELECT *`.
+  - Use correct join keys based on foreign keys defined in migrations.
+  - Respect actual timestamp columns (e.g., use `started_at` if `created_at` does not exist).
+- If a mismatch is found, update code to align with the schema rather than altering migrations casually.
+
+### 3. REPORTING
+- Document all accomplishments and changes in `.jai1/tasks/{TaskID}/changelog.md`:
+  ```markdown
+  # Nhật ký thay đổi
+  TaskID: {TaskID}
+
+  ## Tóm tắt
+  {Mô tả ngắn gọn về những gì đã hoàn thành và mục tiêu đạt được}
+
+  ## Chi tiết thay đổi
+  ### {Nhóm thay đổi 1}
+  - Thay đổi 1: {mô tả chi tiết}
+  - Thay đổi 2: {mô tả chi tiết}
+
+  ### {Nhóm thay đổi 2}
+  - Thay đổi 3: {mô tả chi tiết}
+  - Thay đổi 4: {mô tả chi tiết}
+
+  ## Kết quả
+  - {Kết quả đạt được 1}
+  - {Kết quả đạt được 2}
+  ```
+
+### 4. ENVIRONMENT CONFIGURATION
+- **CRITICAL RULE**: Never edit, modify, or touch the `.env` file under any circumstances
+- Instead, provide a clear list of required environment variables for the user to add manually
+- Format environment variable requirements as:
+  ```bash
+  # Required environment variables to add to .env:
+  VARIABLE_NAME=example_value
+  ANOTHER_VARIABLE=another_example
+  ```
+
+### 5. LUU TRU HOI THOAI
+- Mọi cuộc hội thoại (trao đổi, Q&A, hướng dẫn, phân tích, v.v.) giữa AI và user phải được lưu vào thư mục `.jai1/conversations`.
+- Đảm bảo mỗi phiên hội thoại có file riêng biệt, đặt tên theo timestamp hoặc session id.
+- Nội dung lưu trữ gồm: toàn bộ câu hỏi, trả lời, hướng dẫn, phân tích, và các quyết định quan trọng.
+- Mục đích: dễ tra cứu, kiểm tra lịch sử, phục vụ tác vụ quản trị, đánh giá chất lượng, hoặc phát triển về sau.
+
+## DATABASE SAFETY CHECKLIST
+- [ ] Đã quét toàn bộ thư mục `migrations/` để nắm schema hiện tại
+- [ ] Đã đối chiếu tên bảng/cột trong code với schema thực tế
+- [ ] Đã kiểm tra khóa ngoại, unique, chỉ mục liên quan đến truy vấn
+- [ ] Đã xác nhận các cột thời gian chính xác (`started_at`, `completed_at`, ...)
+- [ ] Đã cập nhật truy vấn để dùng đúng tên cột (ví dụ: `order_no` thay vì `order`)
+
+## SWAGGER CHANGE POLICY
+- Trước khi chỉnh sửa `swagger.yaml`, bắt buộc đọc và tuân thủ rule trong file `.cursor/rules/07.swagger-style.mdc`.
+- Sau khi chỉnh sửa, phải validate cú pháp và cấu trúc theo rule (ví dụ: dùng `swagger-cli validate swagger.yaml`).
