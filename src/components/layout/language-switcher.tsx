@@ -1,16 +1,21 @@
 'use client';
 
-import { useLocale } from 'next-intl';
-import { usePathname, useRouter } from '@/i18n/routing';
+import { useEffect, useState } from 'react';
 import { routing } from '@/i18n/routing';
 
 export function LanguageSwitcher() {
-  const locale = useLocale();
-  const router = useRouter();
-  const pathname = usePathname();
+  const [locale, setLocale] = useState<string>(routing.defaultLocale);
+
+  useEffect(() => {
+    const parts = window.location.pathname.split('/');
+    const maybe = parts[1];
+    if (maybe === 'en' || maybe === 'vi') setLocale(maybe);
+  }, []);
 
   const switchLocale = (newLocale: string) => {
-    router.replace(pathname, { locale: newLocale });
+    const currentPath = window.location.pathname;
+    const nextPath = currentPath.replace(/^\/(en|vi)(?=\/|$)/, `/${newLocale}`);
+    window.location.href = `${nextPath}${window.location.search}`;
   };
 
   return (
