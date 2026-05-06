@@ -1,14 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { db } from '@/lib/db/client';
 import { getAdminSession } from '@/lib/auth/session';
-import { categories, categoryTranslations } from '@/lib/db/schema';
+import {
+  categories,
+  categoryTranslations,
+  postKinds,
+} from '@/lib/db/schema';
 
-type PostType = 'science' | 'fiction';
-
-function parseType(v: unknown): PostType | null {
-  if (v === 'science' || v === 'fiction') return v;
-  return null;
+async function resolveActiveKindSlug(v: unknown): Promise<string | null> {
+  if (typeof v !== 'string' || v.trim().length === 0) return null;
+  const slug = v.trim().toLowerCase();
+  const [row] = await db
+    .select({ slug: postKinds.slug })
+    .from(postKinds)
+    .where(and(eq(postKinds.slug, slug), eq(postKinds.isActive, true)))
+    .limit(1);
+  return row?.slug ?? null;
 }
 
 function assertNonEmptyString(v: unknown, field: string): string {
@@ -109,9 +117,12 @@ export async function PUT(
     }
     const o = body as Record<string, unknown>;
     const slug = assertNonEmptyString(o.slug, 'slug');
-    const type = parseType(o.type);
+    const type = await resolveActiveKindSlug(o.type);
     if (!type) {
-      return NextResponse.json({ error: 'type must be science or fiction' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'type must be an active post kind slug' },
+        { status: 400 },
+      );
     }
     const translations = parseTranslations(o.translations);
     const now = new Date();

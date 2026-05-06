@@ -10,13 +10,160 @@
   "nav": {
     "home": "Trang chủ",
     "posts": "Bài viết",
+    "search": "Tìm kiếm",
     "about": "Giới thiệu",
     "language": "Ngôn ngữ"
   },
+  "headerMenu": {
+    "admin": "Quản trị",
+    "dashboard": "Trang điều khiển",
+    "posts": "Quản lý bài viết",
+    "taxonomy": "Chuyên mục & thẻ",
+    "publicationKinds": "Loại nội dung",
+    "newPost": "Viết mới · {slug}"
+  },
+  "postCard": {
+    "readingMinutes": "{n} phút",
+    "difficultyBeginner": "Cơ bản",
+    "difficultyIntermediate": "Trung bình",
+    "difficultyAdvanced": "Nâng cao"
+  },
+  "admin": {
+    "common": {
+      "administration": "Quản trị",
+      "loading": "Đang tải…"
+    },
+    "posts": {
+      "title": "Bài viết",
+      "subtitle": "Tạo và sửa bài. Cấu hình đường dẫn, chương và độ khó trong mục",
+      "publicationKindsLink": "Loại xuất bản",
+      "metaLine": "Slug: {slug} · {authorLabel}: {author}",
+      "empty": "Chưa có bài nào.",
+      "edit": "Sửa",
+      "newLabel": "Mới",
+      "status": "Trạng thái",
+      "slug": "slug",
+      "author": "Tác giả",
+      "delete": "Xóa",
+      "deleting": "Đang xóa…",
+      "confirmDelete": "Xóa bài {type} \"{slug}\"? Thao tác này không hoàn tác."
+    },
+    "login": {
+      "title": "Đăng nhập",
+      "subtitle": "Nhập tài khoản quản trị để vào bảng điều khiển.",
+      "loggingIn": "Đang đăng nhập…",
+      "loginButton": "Đăng nhập",
+      "username": "Tên đăng nhập hoặc email",
+      "password": "Mật khẩu",
+      "demoHint": "Tài khoản thử: tên đăng nhập {username}, mật khẩu {password}. Đổi mật khẩu trên môi trường thật."
+    }
+  },
+  "adminDashboard": {
+    "eyebrow": "Giao diện biên tập",
+    "title": "Quản trị",
+    "intro": "Đang đăng nhập là {username}. Dùng các ô bên dưới để soạn bài, chuyên mục và cách các loại nội dung hiển thị trên site.",
+    "shortcutOpen": "Mở",
+    "shortcutContinue": "Tiếp tục",
+    "ariaShortcuts": "Lối tắt",
+    "postsTitle": "Bài viết",
+    "postsSummary": "Soạn và sửa bài thuộc mọi loại nội dung đang bật.",
+    "kindsTitle": "Loại xuất bản",
+    "kindsSummary": "Đoạn URL, nhãn song ngữ và bật chương / độ khó cho từng loại.",
+    "taxonomyTitle": "Phân loại",
+    "taxonomySummary": "Chuyên mục, thẻ và bản dịch dùng trên site công khai."
+  },
   "home": {
-    "title": "Block Khoa Hoc",
-    "subtitle": "Blog Platform - Đang trong quá trình phát triển",
-    "description": "🚀 Next.js 14 + TypeScript + Tailwind CSS"
+    "title": "Block Khoa Học",
+    "subtitle": "Ghi chú và bài viết ngắn về khoa học",
+    "description": "Tuyển tập bài đọc gọn, dễ theo dõi: thí nghiệm ý tưởng, tóm tắt nguồn đáng tin, và lối vào từng chuyên mục trên site.",
+    "eyebrow": "Ấn phẩm mạng",
+    "latestHeading": "Bài gần đây",
+    "sectionsHeading": "Chuyên mục",
+    "sectionsLead": "Chọn khu vực nội dung; mỗi loại có thể có cấu trúc riêng (ví dụ chương cho truyện / tác phẩm dài).",
+    "sectionChapters": "Có phân chương",
+    "sectionReading": "Bài đọc liên tục",
+    "sectionCta": "Vào chuyên mục",
+    "noPosts": "Chưa có bài đăng công khai.",
+    "noPostsHint": "Phát triển cục bộ: npm run db:seed"
+  },
+  "kindList": {
+    "noPosts": "Chưa có bài trong chuyên mục này.",
+    "leadSerialized": "Các tác phẩm phân chương và bài trong loại nội dung này.",
+    "leadStandalone": "Bài viết độc lập thuộc chuyên mục này."
+  },
+  "search": {
+    "heroEyebrow": "Khám phá nội dung",
+    "title": "Tìm kiếm",
+    "subtitle": "Lọc bài theo từ khóa, loại nội dung, chuyên mục hoặc thẻ.",
+    "resultCount": "{count} kết quả",
+    "foundQuery": " cho “{q}”",
+    "noResults": "Không có kết quả phù hợp.",
+    "tryDifferent": "Thử đổi từ khóa hoặc bộ lọc.",
+    "enterQuery": "Nhập từ khóa hoặc chọn bộ lọc để bắt đầu.",
+    "enterHint": "Có thể tìm theo tiêu đề, nội dung, chuyên mục hoặc thẻ.",
+    "prev": "Trang trước",
+    "next": "Trang sau",
+    "pageOf": "Trang {page} / {total}",
+    "placeholder": "Tìm trong bài viết…",
+    "submit": "Tìm",
+    "allTypes": "Mọi loại",
+    "activeFilters": "Bộ lọc đang bật",
+    "categories": "Chuyên mục",
+    "tags": "Thẻ"
+  },
+  "postDetail": {
+    "introduction": "Mở đầu",
+    "chapters": "Các chương",
+    "chapterN": "Chương {n}",
+    "minRead": "{n} phút đọc",
+    "chapterCount": "{n} chương"
+  },
+  "chapter": {
+    "breadcrumbKind": "{kind}",
+    "chapterLabel": "Chương {n}"
+  },
+  "chapterNav": {
+    "prev": "Chương trước",
+    "next": "Chương sau",
+    "noPrev": "Không có chương trước",
+    "noNext": "Không có chương sau",
+    "position": "Chương {current} / {total}",
+    "allChapters": "Danh sách chương"
+  },
+  "about": {
+    "eyebrow": "Trang tĩnh",
+    "title": "Giới thiệu",
+    "lead": "Block Khoa Học — ghi chú và bài viết về khoa học, công nghệ và tác phẩm dài kỳ.",
+    "missionTitle": "Sứ mệnh",
+    "mission1": "Block Khoa Học là không gian cá nhân để diễn đạt những ý tưởng khoa học phức tạp bằng ngôn ngữ gần gũi với độc giả làm công nghệ.",
+    "mission2": "Khoa học không chỉ dành cho phòng thí nghiệm: code, thuật toán và hình ảnh minh họa giúp nội dung dễ tiếp cận và rõ ràng hơn.",
+    "whatTitle": "Nội dung",
+    "scienceTitle": "Bài khoa học",
+    "scienceBody": "Các khái niệm (vật lý, toán, sinh, hóa, thiên văn…) qua ví dụ code, thuật toán và trực quan hóa.",
+    "fictionTitle": "Viễn tưởng / tác phẩm dài",
+    "fictionBody": "Truyện và loạt bài có chương — công nghệ, AI, không gian và các kịch bản tương lai.",
+    "techTitle": "Công nghệ (stack)",
+    "tech1": "Next.js (App Router)",
+    "tech2": "TypeScript",
+    "tech3": "Tailwind CSS",
+    "tech4": "PostgreSQL",
+    "tech5": "Drizzle ORM",
+    "tech6": "next-intl (đa ngôn ngữ)",
+    "featuresTitle": "Tính năng",
+    "f1": "Song ngữ: tiếng Việt và tiếng Anh",
+    "f2": "Giao diện đọc tối giản, tập trung nội dung",
+    "f3": "Khối code trong bài, tô sáng cú pháp",
+    "f4": "Bố cục hiển thị tốt trên mọi kích thước màn hình",
+    "f5": "Truyện hoặc serial có phân chương",
+    "f6": "Hỗ trợ cơ bản cho tìm kiếm (SEO)",
+    "contactTitle": "Liên hệ",
+    "contactIntro": "Góp ý hoặc hợp tác — liên lạc qua:",
+    "contactEmailLabel": "Email",
+    "contactGithubLabel": "GitHub",
+    "email": "admin@blockkhoahoc.com",
+    "github": "github.com/lequoctich94/block",
+    "footer": "Được xây dựng để chia sẻ kiến thức khoa học và công nghệ.",
+    "version": "block-khoahoc v0.1.0"
   }
 }
 

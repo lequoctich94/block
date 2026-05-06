@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
         and(
           eq(posts.status, 'published'),
           eq(postTranslations.language, language as 'vi' | 'en'),
-          type ? eq(posts.type, type as 'science' | 'fiction') : undefined
+          type ? eq(posts.type, type) : undefined
         )
       )
       .orderBy(desc(posts.publishedAt))
@@ -57,7 +57,7 @@ export async function GET(request: NextRequest) {
         and(
           eq(posts.status, 'published'),
           eq(postTranslations.language, language as 'vi' | 'en'),
-          type ? eq(posts.type, type as 'science' | 'fiction') : undefined
+          type ? eq(posts.type, type) : undefined
         )
       );
 

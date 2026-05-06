@@ -3,18 +3,15 @@ import { and, eq } from 'drizzle-orm';
 import { db } from '@/lib/db/client';
 import { postSlugRedirects } from '@/lib/db/schema/slug-redirects';
 
-type PostType = 'science' | 'fiction';
-
-function parseType(value: string | null): PostType | null {
-  if (value === 'science') return 'science';
-  if (value === 'fiction') return 'fiction';
-  return null;
+function sanitizeType(value: string | null): string | null {
+  if (!value || value.trim().length === 0) return null;
+  return value.trim().toLowerCase();
 }
 
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
-    const type = parseType(searchParams.get('type'));
+    const type = sanitizeType(searchParams.get('type'));
     const slug = searchParams.get('slug');
 
     if (!type || !slug || slug.trim().length === 0) {
@@ -42,4 +39,3 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Failed to lookup redirect' }, { status: 500 });
   }
 }
-

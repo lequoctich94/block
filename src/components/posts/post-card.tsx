@@ -1,14 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useLocale } from 'next-intl';
-import type { Post } from '@/lib/db/types';
+import { useLocale, useTranslations } from 'next-intl';
 
 interface PostCardProps {
   post: {
     id: string;
     slug: string;
-    type: 'science' | 'fiction';
+    type: string;
     featuredImageUrl: string | null;
     publishedAt: Date | null;
     title: string;
@@ -23,61 +22,65 @@ interface PostCardProps {
   };
 }
 
+const difficultyTone: Record<'beginner' | 'intermediate' | 'advanced', string> =
+  {
+    beginner: 'border-slate-300 text-slate-600',
+    intermediate: 'border-slate-400 text-slate-700',
+    advanced: 'border-slate-500 text-slate-800',
+  };
+
 export function PostCard({ post }: PostCardProps) {
   const locale = useLocale();
+  const t = useTranslations('postCard');
 
-  const difficultyColors = {
-    beginner: 'text-terminal-green',
-    intermediate: 'text-terminal-cyan',
-    advanced: 'text-terminal-purple',
-  };
+  const difficultyLabel =
+    post.difficultyLevel &&
+    ({
+      beginner: t('difficultyBeginner'),
+      intermediate: t('difficultyIntermediate'),
+      advanced: t('difficultyAdvanced'),
+    }[post.difficultyLevel]);
 
   return (
     <Link href={`/${locale}/${post.type}/${post.slug}`}>
-      <article className="group terminal-border rounded-lg p-6 bg-terminal-gray/30 hover:bg-terminal-gray/50 transition-all hover:terminal-glow">
-        {/* Header */}
-        <div className="flex items-start justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <span className="text-terminal-green font-mono text-xs">
-              {'>'} {post.type}
+      <article className="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:border-slate-300 hover:bg-slate-50/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2">
+        <div className="mb-4 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-slate-500">
+          <span className="font-medium normal-case tracking-normal text-slate-700">
+            {post.type}
+          </span>
+          {post.difficultyLevel && difficultyLabel ? (
+            <span
+              className={`rounded border px-2 py-0.5 normal-case tracking-normal ${difficultyTone[post.difficultyLevel]}`}
+            >
+              {difficultyLabel}
             </span>
-            {post.difficultyLevel && (
-              <span
-                className={`font-mono text-xs ${difficultyColors[post.difficultyLevel]}`}
-              >
-                [{post.difficultyLevel}]
-              </span>
-            )}
-          </div>
-          {post.readingTime && (
-            <span className="text-foreground/60 font-mono text-xs">
-              {post.readingTime}min
+          ) : null}
+          {post.readingTime != null ? (
+            <span className="ml-auto whitespace-nowrap text-slate-500 normal-case tracking-normal">
+              {t('readingMinutes', { n: post.readingTime })}
             </span>
-          )}
+          ) : null}
         </div>
 
-        {/* Title */}
-        <h2 className="text-xl font-bold text-foreground mb-2 group-hover:text-terminal-green transition-colors">
+        <h2 className="font-serif text-xl font-medium leading-snug text-slate-900 transition-colors group-hover:text-slate-700">
           {post.title}
         </h2>
 
-        {/* Excerpt */}
-        {post.excerpt && (
-          <p className="text-foreground/70 text-sm mb-4 line-clamp-2">
+        {post.excerpt ? (
+          <p className="mt-3 line-clamp-2 flex-grow text-sm leading-relaxed text-slate-600">
             {post.excerpt}
           </p>
+        ) : (
+          <div className="flex-grow" />
         )}
 
-        {/* Footer */}
-        <div className="flex items-center justify-between text-xs text-foreground/60">
-          <div className="flex items-center gap-2">
-            <span className="font-mono">@{post.author.username}</span>
-          </div>
-          {post.publishedAt && (
-            <time className="font-mono">
+        <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+          <span className="font-medium text-slate-700">@{post.author.username}</span>
+          {post.publishedAt ? (
+            <time dateTime={new Date(post.publishedAt).toISOString()}>
               {new Date(post.publishedAt).toLocaleDateString(locale)}
             </time>
-          )}
+          ) : null}
         </div>
       </article>
     </Link>

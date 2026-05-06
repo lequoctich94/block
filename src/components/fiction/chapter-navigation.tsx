@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 interface Chapter {
   id: string;
@@ -11,17 +11,21 @@ interface Chapter {
 }
 
 interface ChapterNavigationProps {
+  /** URL segment, e.g. science, fiction, blog */
+  kindSlug: string;
   storySlug: string;
   chapters: Chapter[];
   currentChapterNumber?: number;
 }
 
 export function ChapterNavigation({
+  kindSlug,
   storySlug,
   chapters,
   currentChapterNumber,
 }: ChapterNavigationProps) {
   const locale = useLocale();
+  const t = useTranslations('chapterNav');
 
   if (chapters.length === 0) return null;
 
@@ -35,62 +39,60 @@ export function ChapterNavigation({
       ? chapters[currentIndex + 1]
       : null;
 
+  const navLink =
+    'text-sm font-medium text-slate-700 underline-offset-4 hover:text-slate-950 hover:underline';
+
+  const chip =
+    'rounded border border-slate-200 bg-white px-2 py-1 text-xs font-medium transition-colors hover:border-slate-300';
+  const chipActive = 'rounded border border-slate-800 bg-slate-900 px-2 py-1 text-xs font-medium text-white';
+
   return (
-    <div className="terminal-border rounded-lg p-4 bg-terminal-gray/30 mb-8">
-      <div className="flex items-center justify-between flex-wrap gap-4">
-        {/* Previous Chapter */}
+    <div className="mb-8 rounded-lg border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         {prevChapter ? (
           <Link
-            href={`/${locale}/fiction/${storySlug}/${prevChapter.slug}`}
-            className="flex items-center gap-2 text-terminal-green hover:text-terminal-cyan transition-colors font-mono text-sm"
+            href={`/${locale}/${kindSlug}/${storySlug}/${prevChapter.slug}`}
+            className={`${navLink} flex min-w-0 flex-1 items-center gap-2`}
           >
-            <span>{'<'} Prev</span>
-            <span className="text-foreground/70">{prevChapter.title}</span>
+            <span className="whitespace-nowrap">{t('prev')}</span>
+            <span className="truncate text-slate-500">{prevChapter.title}</span>
           </Link>
         ) : (
-          <span className="text-foreground/40 font-mono text-sm">
-            {'<'} No previous chapter
-          </span>
+          <span className="text-sm text-slate-400">{t('noPrev')}</span>
         )}
 
-        {/* Chapter List */}
-        <div className="flex items-center gap-2">
-          <span className="text-foreground/60 font-mono text-xs">
-            Chapter {currentChapterNumber || '?'} / {chapters.length}
-          </span>
+        <div className="shrink-0 text-xs tabular-nums text-slate-500">
+          {t('position', {
+            current: currentChapterNumber ?? '—',
+            total: chapters.length,
+          })}
         </div>
 
-        {/* Next Chapter */}
         {nextChapter ? (
           <Link
-            href={`/${locale}/fiction/${storySlug}/${nextChapter.slug}`}
-            className="flex items-center gap-2 text-terminal-green hover:text-terminal-cyan transition-colors font-mono text-sm"
+            href={`/${locale}/${kindSlug}/${storySlug}/${nextChapter.slug}`}
+            className={`${navLink} flex min-w-0 flex-1 items-center justify-end gap-2 text-right`}
           >
-            <span className="text-foreground/70">{nextChapter.title}</span>
-            <span>Next {'>'}</span>
+            <span className="truncate text-slate-500">{nextChapter.title}</span>
+            <span className="whitespace-nowrap">{t('next')}</span>
           </Link>
         ) : (
-          <span className="text-foreground/40 font-mono text-sm">
-            No next chapter {'>'}
-          </span>
+          <span className="text-right text-sm text-slate-400">{t('noNext')}</span>
         )}
       </div>
 
-      {/* All Chapters List */}
-      <div className="mt-4 pt-4 border-t border-terminal-border">
-        <p className="text-foreground/60 font-mono text-xs mb-2">
-          {'>'} All Chapters:
+      <div className="mt-4 border-t border-slate-100 pt-4">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          {t('allChapters')}
         </p>
         <div className="flex flex-wrap gap-2">
           {chapters.map((chapter) => (
             <Link
               key={chapter.id}
-              href={`/${locale}/fiction/${storySlug}/${chapter.slug}`}
-              className={`px-2 py-1 rounded text-xs font-mono transition-colors ${
-                chapter.chapterNumber === currentChapterNumber
-                  ? 'bg-terminal-green text-background'
-                  : 'bg-terminal-gray border border-terminal-border text-foreground/70 hover:text-terminal-cyan'
-              }`}
+              href={`/${locale}/${kindSlug}/${storySlug}/${chapter.slug}`}
+              className={
+                chapter.chapterNumber === currentChapterNumber ? chipActive : chip
+              }
             >
               Ch.{chapter.chapterNumber}
             </Link>

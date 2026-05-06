@@ -2,7 +2,6 @@
 
 import { useMemo, useState, type FormEvent } from 'react';
 
-type PostType = 'science' | 'fiction';
 type PostStatus = 'draft' | 'published' | 'archived';
 type Language = 'vi' | 'en';
 type DifficultyLevel = 'beginner' | 'intermediate' | 'advanced';
@@ -29,7 +28,8 @@ type ChapterInput = {
 
 type AdminPostFormInitial = {
   mode: 'create' | 'edit';
-  postType: PostType;
+  /** post_kinds.slug */
+  postType: string;
   postId?: string;
   locale: Language;
   slug: string;
@@ -51,6 +51,8 @@ interface AdminPostFormProps {
   initial: AdminPostFormInitial;
   categoriesOptions: SelectOption[];
   tagsOptions: SelectOption[];
+  supportsChapters: boolean;
+  supportsDifficulty: boolean;
 }
 
 function normalizeDraftNumber(value: string): number {
@@ -63,6 +65,8 @@ export function AdminPostForm({
   initial,
   categoriesOptions,
   tagsOptions,
+  supportsChapters,
+  supportsDifficulty,
 }: AdminPostFormProps) {
   const [form, setForm] = useState<AdminPostFormInitial>(initial);
   const [submitting, setSubmitting] = useState(false);
@@ -186,12 +190,12 @@ export function AdminPostForm({
       const tr = form.translations[lang];
       if (tr.title.trim().length === 0) return `Title (${lang}) is required`;
       if (tr.content.trim().length === 0) return `Content (${lang}) is required`;
-      if (postType === 'science') {
+      if (supportsDifficulty) {
         if (!tr.difficultyLevel) return `Difficulty level (${lang}) is required`;
       }
     }
 
-    if (postType === 'fiction') {
+    if (supportsChapters) {
       if (!chapters || chapters.length === 0) return 'At least 1 chapter is required';
       for (const [i, ch] of chapters.entries()) {
         if (ch.slug.trim().length === 0) return `Chapter #${i + 1}: slug is required`;
@@ -231,7 +235,7 @@ export function AdminPostForm({
         categories: form.categories,
         tagIds: form.tagIds,
         translations: form.translations,
-        chapters: form.postType === 'fiction' ? chapters : [],
+        chapters: supportsChapters ? chapters : [],
         languageForRedirect: language,
       };
 
@@ -268,15 +272,15 @@ export function AdminPostForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="text-red-400 text-xs font-mono bg-red-950/40 border border-red-800 rounded px-3 py-2">
-          {'>'} {error}
+        <div className="rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
+          {error}
         </div>
       )}
 
       <div className="terminal-border rounded-lg p-6 bg-terminal-gray/20">
         <div className="mb-4">
-          <h2 className="text-xl font-bold text-terminal-green mb-2 font-mono">
-            {'>'} {form.mode === 'create' ? 'Create Post' : 'Edit Post'}
+          <h2 className="mb-2 font-serif text-2xl font-medium tracking-tight text-slate-900">
+            {form.mode === 'create' ? 'New post' : 'Edit post'}
           </h2>
           <p className="text-foreground/70 text-sm">
             Type: <span className="font-mono">{postType}</span>
@@ -285,9 +289,7 @@ export function AdminPostForm({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-mono text-foreground/60 mb-1">
-              {'>'} slug
-            </label>
+            <label className="mb-1 block text-xs font-medium text-slate-600">Slug</label>
             <input
               value={form.slug}
               onChange={(ev) => setField('slug', ev.target.value)}
@@ -296,9 +298,7 @@ export function AdminPostForm({
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-foreground/60 mb-1">
-              {'>'} status
-            </label>
+            <label className="mb-1 block text-xs font-medium text-slate-600">Status</label>
             <select
               value={form.status}
               onChange={(ev) => setField('status', ev.target.value as PostStatus)}
@@ -311,8 +311,8 @@ export function AdminPostForm({
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-foreground/60 mb-1">
-              {'>'} featuredImageUrl (optional)
+            <label className="mb-1 block text-xs font-medium text-slate-600">
+              Featured image URL (optional)
             </label>
             <input
               value={form.featuredImageUrl}
@@ -323,8 +323,8 @@ export function AdminPostForm({
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-foreground/60 mb-1">
-              {'>'} publishedAt (when published)
+            <label className="mb-1 block text-xs font-medium text-slate-600">
+              Published at (when live)
             </label>
             <input
               value={form.publishedAt}
@@ -336,7 +336,7 @@ export function AdminPostForm({
         </div>
 
         <div className="mt-6">
-          <p className="text-terminal-cyan font-mono text-sm mb-3">{'>'} SEO/Content</p>
+          <p className="mb-3 text-sm font-semibold text-slate-800">SEO & body copy</p>
 
           <div className="space-y-6">
             {(['vi', 'en'] as Language[]).map((lang) => {
@@ -392,7 +392,7 @@ export function AdminPostForm({
                       className="w-full px-3 py-2 bg-terminal-gray border border-terminal-border rounded-lg text-foreground font-mono text-sm focus:outline-none focus:border-terminal-green"
                     />
 
-                    {postType === 'science' && (
+                    {supportsDifficulty && (
                       <select
                         value={tr.difficultyLevel ?? 'intermediate'}
                         onChange={(ev) =>
@@ -426,7 +426,7 @@ export function AdminPostForm({
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <p className="text-terminal-cyan font-mono text-sm mb-3">{'>'} Categories</p>
+            <p className="mb-3 text-sm font-semibold text-slate-800">Categories</p>
             <div className="space-y-2">
               {categoriesOptions.map((cat) => (
                 <label key={cat.id} className="flex items-center gap-2 text-sm">
@@ -442,7 +442,7 @@ export function AdminPostForm({
           </div>
 
           <div>
-            <p className="text-terminal-purple font-mono text-sm mb-3">{'>'} Tags</p>
+            <p className="mb-3 text-sm font-semibold text-slate-800">Tags</p>
             <div className="space-y-2">
               {tagsOptions.map((tag) => (
                 <label key={tag.id} className="flex items-center gap-2 text-sm">
@@ -460,12 +460,10 @@ export function AdminPostForm({
           </div>
         </div>
 
-        {postType === 'fiction' && (
+        {supportsChapters && (
           <div className="mt-8">
             <div className="flex items-center justify-between mb-4">
-              <p className="text-terminal-cyan font-mono text-sm mb-0">
-                {'>'} Chapters
-              </p>
+              <p className="mb-0 text-sm font-semibold text-slate-800">Chapters</p>
               <button
                 type="button"
                 onClick={addChapter}
@@ -502,8 +500,8 @@ export function AdminPostForm({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div>
-                      <label className="block text-xs font-mono text-foreground/60 mb-1">
-                        {'>'} chapterNumber
+                      <label className="mb-1 block text-xs font-medium text-slate-600">
+                        Chapter number
                       </label>
                       <input
                         type="number"
@@ -517,8 +515,8 @@ export function AdminPostForm({
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-mono text-foreground/60 mb-1">
-                        {'>'} chapter slug
+                      <label className="mb-1 block text-xs font-medium text-slate-600">
+                        Chapter slug
                       </label>
                       <input
                         value={ch.slug}

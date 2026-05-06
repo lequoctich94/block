@@ -6,178 +6,113 @@ export default async function AboutPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const t = await getTranslations('home');
-  const { locale } = await params;
+  await params;
+  const t = await getTranslations('about');
+
+  const sectionShell =
+    'rounded-lg border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]';
+
+  const stackLines = ['tech1', 'tech2', 'tech3', 'tech4', 'tech5', 'tech6'] as const;
+
+  const features = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'] as const;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#fafaf9] text-slate-900">
       <Header />
-      <main className="container mx-auto max-w-4xl px-4 py-12">
-        {/* Hero Section */}
-        <div className="mb-12">
-          <h1 className="text-4xl font-bold text-terminal-green mb-4 font-mono">
-            {'>'} /about
-          </h1>
-          <p className="text-foreground/70 text-lg">
-            Giới thiệu về Block Khoa Hoc
+      <main className="container mx-auto max-w-4xl px-4 py-14">
+        <header className="border-b border-slate-200 pb-10">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">
+            {t('eyebrow')}
           </p>
-        </div>
+          <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-slate-950">
+            {t('title')}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">{t('lead')}</p>
+        </header>
 
-        {/* About Content */}
-        <div className="space-y-8">
-          {/* Mission */}
-          <section className="terminal-border rounded-lg p-6 bg-terminal-gray/20">
-            <h2 className="text-2xl font-bold text-terminal-green mb-4 font-mono">
-              {'>'} Mission
+        <div className="mt-12 space-y-10">
+          <section className={sectionShell}>
+            <h2 className="mb-4 font-serif text-2xl font-medium text-slate-900">
+              {t('missionTitle')}
             </h2>
-            <div className="space-y-4 text-foreground/90 leading-relaxed">
-              <p>
-                Block Khoa Hoc là một blog cá nhân được tạo ra với mục tiêu giải thích
-                các vấn đề khoa học phức tạp bằng ngôn ngữ IT và công nghệ thông tin.
-              </p>
-              <p>
-                Chúng tôi tin rằng khoa học không nên chỉ dành cho các nhà nghiên cứu.
-                Bằng cách sử dụng code, algorithms, và các khái niệm lập trình, chúng
-                tôi hy vọng có thể làm cho khoa học trở nên dễ tiếp cận và thú vị hơn.
-              </p>
+            <div className="space-y-4 leading-relaxed text-slate-700">
+              <p>{t('mission1')}</p>
+              <p>{t('mission2')}</p>
             </div>
           </section>
 
-          {/* What We Do */}
-          <section className="terminal-border rounded-lg p-6 bg-terminal-gray/20">
-            <h2 className="text-2xl font-bold text-terminal-cyan mb-4 font-mono">
-              {'>'} What We Do
+          <section className={sectionShell}>
+            <h2 className="mb-4 font-serif text-2xl font-medium text-slate-900">
+              {t('whatTitle')}
             </h2>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <span className="text-terminal-green font-mono text-lg">{'$'}</span>
-                <div>
-                  <h3 className="text-lg font-bold text-terminal-green mb-2">
-                    Science Posts
-                  </h3>
-                  <p className="text-foreground/80">
-                    Giải thích các khái niệm khoa học (Vật lý, Toán học, Sinh học,
-                    Hóa học, Thiên văn học) thông qua code examples, algorithms, và
-                    visualizations.
-                  </p>
-                </div>
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-semibold text-slate-900">{t('scienceTitle')}</h3>
+                <p className="mt-2 leading-relaxed text-slate-600">{t('scienceBody')}</p>
               </div>
-              <div className="flex items-start gap-3">
-                <span className="text-terminal-cyan font-mono text-lg">{'$'}</span>
-                <div>
-                  <h3 className="text-lg font-bold text-terminal-cyan mb-2">
-                    Science Fiction
-                  </h3>
-                  <p className="text-foreground/80">
-                    Đăng tải các tác phẩm truyện viễn tưởng về công nghệ, AI, không
-                    gian, và tương lai của nhân loại.
-                  </p>
-                </div>
+              <div>
+                <h3 className="text-lg font-semibold text-slate-900">{t('fictionTitle')}</h3>
+                <p className="mt-2 leading-relaxed text-slate-600">{t('fictionBody')}</p>
               </div>
             </div>
           </section>
 
-          {/* Tech Stack */}
-          <section className="terminal-border rounded-lg p-6 bg-terminal-gray/20">
-            <h2 className="text-2xl font-bold text-terminal-purple mb-4 font-mono">
-              {'>'} Tech Stack
+          <section className={sectionShell}>
+            <h2 className="mb-4 font-serif text-2xl font-medium text-slate-900">
+              {t('techTitle')}
             </h2>
-            <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="text-terminal-green font-mono">{'>'}</span>
-                <code className="text-terminal-cyan font-mono">
-                  Next.js 14+ (App Router)
-                </code>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-terminal-green font-mono">{'>'}</span>
-                <code className="text-terminal-cyan font-mono">TypeScript</code>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-terminal-green font-mono">{'>'}</span>
-                <code className="text-terminal-cyan font-mono">Tailwind CSS</code>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-terminal-green font-mono">{'>'}</span>
-                <code className="text-terminal-cyan font-mono">PostgreSQL</code>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-terminal-green font-mono">{'>'}</span>
-                <code className="text-terminal-cyan font-mono">Drizzle ORM</code>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-terminal-green font-mono">{'>'}</span>
-                <code className="text-terminal-cyan font-mono">next-intl (i18n)</code>
-              </div>
-            </div>
+            <ul className="space-y-2 border-l-2 border-slate-200 pl-4 font-mono text-sm text-slate-700">
+              {stackLines.map((key) => (
+                <li key={key}>{t(key)}</li>
+              ))}
+            </ul>
           </section>
 
-          {/* Features */}
-          <section className="terminal-border rounded-lg p-6 bg-terminal-gray/20">
-            <h2 className="text-2xl font-bold text-terminal-blue mb-4 font-mono">
-              {'>'} Features
+          <section className={sectionShell}>
+            <h2 className="mb-4 font-serif text-2xl font-medium text-slate-900">
+              {t('featuresTitle')}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex items-start gap-2">
-                <span className="text-terminal-green">✓</span>
-                <span className="text-foreground/80">Đa ngôn ngữ (Tiếng Việt/English)</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-terminal-green">✓</span>
-                <span className="text-foreground/80">Terminal-style UI/UX</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-terminal-green">✓</span>
-                <span className="text-foreground/80">Code syntax highlighting</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-terminal-green">✓</span>
-                <span className="text-foreground/80">Responsive design</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-terminal-green">✓</span>
-                <span className="text-foreground/80">Chapter-based fiction stories</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-terminal-green">✓</span>
-                <span className="text-foreground/80">SEO optimized</span>
-              </div>
-            </div>
+            <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {features.map((key) => (
+                <li key={key} className="flex gap-2 text-slate-700">
+                  <span className="text-slate-400" aria-hidden>
+                    –
+                  </span>
+                  <span>{t(key)}</span>
+                </li>
+              ))}
+            </ul>
           </section>
 
-          {/* Contact */}
-          <section className="terminal-border rounded-lg p-6 bg-terminal-gray/20">
-            <h2 className="text-2xl font-bold text-terminal-green mb-4 font-mono">
-              {'>'} Contact
+          <section className={sectionShell}>
+            <h2 className="mb-4 font-serif text-2xl font-medium text-slate-900">
+              {t('contactTitle')}
             </h2>
-            <div className="space-y-3 text-foreground/80">
-              <p>
-                Nếu bạn có câu hỏi, đề xuất, hoặc muốn đóng góp nội dung, vui lòng liên
-                hệ qua:
-              </p>
-              <div className="space-y-2 font-mono">
-                <div className="flex items-center gap-2">
-                  <span className="text-terminal-green">{'>'}</span>
-                  <code className="text-terminal-cyan">Email: admin@blockkhoahoc.com</code>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-terminal-green">{'>'}</span>
-                  <code className="text-terminal-cyan">
-                    GitHub: github.com/lequoctich94/block
-                  </code>
-                </div>
-              </div>
-            </div>
+            <p className="mb-4 text-slate-700">{t('contactIntro')}</p>
+            <ul className="space-y-2 font-mono text-sm">
+              <li>
+                {t('contactEmailLabel')}:{' '}
+                <a className="text-slate-900 underline underline-offset-2" href={`mailto:${t('email')}`}>
+                  {t('email')}
+                </a>
+              </li>
+              <li>
+                {t('contactGithubLabel')}:{' '}
+                <a
+                  className="text-slate-900 underline underline-offset-2"
+                  href="https://github.com/lequoctich94/block"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t('github')}
+                </a>
+              </li>
+            </ul>
           </section>
 
-          {/* Footer Note */}
-          <div className="text-center py-8">
-            <p className="text-foreground/60 font-mono text-sm">
-              {'>'} Built with passion for science and technology
-            </p>
-            <p className="text-terminal-green font-mono text-xs mt-2">
-              {'>'} block-khoahoc v0.1.0
-            </p>
+          <div className="border-t border-slate-200 py-10 text-center">
+            <p className="text-sm text-slate-600">{t('footer')}</p>
+            <p className="mt-2 font-mono text-xs text-slate-500">{t('version')}</p>
           </div>
         </div>
       </main>

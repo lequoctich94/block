@@ -1,12 +1,18 @@
 import { redirect } from 'next/navigation';
-import { eq, and } from 'drizzle-orm';
+import { and, asc, eq } from 'drizzle-orm';
 import { db } from '@/lib/db/client';
 import { getAdminSession } from '@/lib/auth/session';
-import { categories, categoryTranslations, tags, tagTranslations } from '@/lib/db/schema';
+import {
+  categories,
+  categoryTranslations,
+  tags,
+  tagTranslations,
+  postKinds,
+} from '@/lib/db/schema';
 import { AdminPostForm } from '@/components/admin/admin-post-form';
+import { getActivePostKindBySlug } from '@/lib/db/resolve-post-kind';
 
 type Locale = 'vi' | 'en';
-type PostType = 'science' | 'fiction';
 
 export default async function AdminPostNewPage({
   params,
@@ -24,7 +30,25 @@ export default async function AdminPostNewPage({
   }
 
   const parsedType = await searchParams;
-  const type = parsedType.type === 'fiction' ? 'fiction' : 'science';
+  const requested = parsedType.type?.trim().toLowerCase() ?? 'science';
+  let kind = await getActivePostKindBySlug(requested);
+
+  if (!kind) {
+    const [first] = await db
+      .select()
+      .from(postKinds)
+      .where(eq(postKinds.isActive, true))
+      .orderBy(asc(postKinds.sortOrder), asc(postKinds.slug))
+      .limit(1);
+    if (first) {
+      redirect(
+        `/${locale}/admin/posts/new?type=${encodeURIComponent(first.slug)}`,
+      );
+    }
+    redirect(`/${locale}/admin/post-kinds`);
+  }
+
+  const type = kind.slug;
 
   const categoriesOptions = await db
     .select({
@@ -35,7 +59,10 @@ export default async function AdminPostNewPage({
     .from(categories)
     .innerJoin(
       categoryTranslations,
-      and(eq(categories.id, categoryTranslations.categoryId), eq(categoryTranslations.language, language)),
+      and(
+        eq(categories.id, categoryTranslations.categoryId),
+        eq(categoryTranslations.language, language),
+      ),
     )
     .where(eq(categories.type, type))
     .orderBy(categories.slug);
@@ -47,11 +74,16 @@ export default async function AdminPostNewPage({
       name: tagTranslations.name,
     })
     .from(tags)
-    .innerJoin(tagTranslations, and(eq(tags.id, tagTranslations.tagId), eq(tagTranslations.language, language)))
+    .innerJoin(
+      tagTranslations,
+      and(eq(tags.id, tagTranslations.tagId), eq(tagTranslations.language, language)),
+    )
     .orderBy(tags.slug);
 
   return (
     <AdminPostForm
+      supportsChapters={kind.supportsChapters}
+      supportsDifficulty={kind.supportsDifficulty}
       initial={{
         mode: 'create',
         postType: type,
@@ -82,7 +114,7 @@ export default async function AdminPostNewPage({
             difficultyLevel: 'intermediate',
           },
         },
-        chapters: type === 'fiction' ? [] : undefined,
+        chapters: kind.supportsChapters ? [] : undefined,
       }}
       categoriesOptions={categoriesOptions.map((c) => ({
         id: c.id,
@@ -97,4 +129,3 @@ export default async function AdminPostNewPage({
     />
   );
 }
-

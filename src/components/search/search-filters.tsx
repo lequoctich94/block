@@ -1,81 +1,87 @@
 'use client';
 
 import Link from 'next/link';
-import { useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
+
+interface KindOption {
+  slug: string;
+  label: string;
+}
 
 interface SearchFiltersProps {
+  kindOptions?: KindOption[];
   categories: Array<{ id: string; slug: string; name: string }>;
   tags: Array<{ id: string; slug: string; name: string }>;
   currentType?: string;
   currentCategory?: string;
   currentTag?: string;
   locale: string;
+  /** Preserves the text query when switching filters */
+  currentQuery?: string;
 }
 
 export function SearchFilters({
+  kindOptions = [],
   categories,
   tags,
   currentType,
   currentCategory,
   currentTag,
   locale,
+  currentQuery = '',
 }: SearchFiltersProps) {
+  const t = useTranslations('search');
+
   const buildFilterUrl = (updates: {
     type?: string | null;
     category?: string | null;
     tag?: string | null;
   }) => {
     const params = new URLSearchParams();
+    if (currentQuery.trim()) params.set('q', currentQuery.trim());
     if (updates.type) params.append('type', updates.type);
     if (updates.category) params.append('category', updates.category);
     if (updates.tag) params.append('tag', updates.tag);
-    return `/${locale}/search?${params.toString()}`;
+    const qs = params.toString();
+    return qs ? `/${locale}/search?${qs}` : `/${locale}/search`;
   };
 
+  const chipBase =
+    'rounded-full border px-3 py-1 text-xs font-medium transition-colors';
+  const chipInactive = `${chipBase} border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50`;
+  const chipActive = `${chipBase} border-slate-800 bg-slate-900 text-white`;
+
   return (
-    <div className="terminal-border rounded-lg p-4 bg-terminal-gray/20">
-      <p className="text-terminal-green font-mono text-sm mb-4">
-        {'>'} Active Filters:
+    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
+        {t('activeFilters')}
       </p>
 
-      <div className="flex flex-wrap gap-2 mb-4">
-        {/* Type Filters */}
+      <div className="mb-4 flex flex-wrap gap-2">
         <Link
           href={buildFilterUrl({ type: null, category: currentCategory || null, tag: currentTag || null })}
-          className={`px-3 py-1 rounded-full text-xs font-mono transition-colors ${
-            !currentType
-              ? 'bg-terminal-green text-background'
-              : 'bg-terminal-gray border border-terminal-border text-foreground/70 hover:text-terminal-green'
-          }`}
+          className={!currentType ? chipActive : chipInactive}
         >
-          All Types
+          {t('allTypes')}
         </Link>
-        <Link
-          href={buildFilterUrl({ type: 'science', category: currentCategory || null, tag: currentTag || null })}
-          className={`px-3 py-1 rounded-full text-xs font-mono transition-colors ${
-            currentType === 'science'
-              ? 'bg-terminal-green text-background'
-              : 'bg-terminal-gray border border-terminal-border text-foreground/70 hover:text-terminal-green'
-          }`}
-        >
-          Science
-        </Link>
-        <Link
-          href={buildFilterUrl({ type: 'fiction', category: currentCategory || null, tag: currentTag || null })}
-          className={`px-3 py-1 rounded-full text-xs font-mono transition-colors ${
-            currentType === 'fiction'
-              ? 'bg-terminal-green text-background'
-              : 'bg-terminal-gray border border-terminal-border text-foreground/70 hover:text-terminal-green'
-          }`}
-        >
-          Fiction
-        </Link>
+        {kindOptions.map((k) => (
+          <Link
+            key={k.slug}
+            href={buildFilterUrl({
+              type: k.slug,
+              category: currentCategory || null,
+              tag: currentTag || null,
+            })}
+            className={currentType === k.slug ? chipActive : chipInactive}
+          >
+            {k.label}
+          </Link>
+        ))}
       </div>
 
-      {/* Categories */}
       {categories.length > 0 && (
         <div className="mb-4">
-          <p className="text-terminal-cyan font-mono text-xs mb-2">Categories:</p>
+          <p className="mb-2 text-xs font-semibold text-slate-700">{t('categories')}</p>
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
               <Link
@@ -85,11 +91,11 @@ export function SearchFilters({
                   category: currentCategory === cat.slug ? null : cat.slug,
                   tag: currentTag || null,
                 })}
-                className={`px-3 py-1 rounded-full text-xs font-mono transition-colors ${
+                className={
                   currentCategory === cat.slug
-                    ? 'bg-terminal-cyan text-background'
-                    : 'bg-terminal-gray border border-terminal-border text-foreground/70 hover:text-terminal-cyan'
-                }`}
+                    ? `${chipBase} border-slate-600 bg-slate-700 text-white`
+                    : chipInactive
+                }
               >
                 {cat.name}
               </Link>
@@ -98,10 +104,9 @@ export function SearchFilters({
         </div>
       )}
 
-      {/* Tags */}
       {tags.length > 0 && (
         <div>
-          <p className="text-terminal-purple font-mono text-xs mb-2">Tags:</p>
+          <p className="mb-2 text-xs font-semibold text-slate-700">{t('tags')}</p>
           <div className="flex flex-wrap gap-2">
             {tags.map((tag) => (
               <Link
@@ -111,11 +116,11 @@ export function SearchFilters({
                   category: currentCategory || null,
                   tag: currentTag === tag.slug ? null : tag.slug,
                 })}
-                className={`px-3 py-1 rounded-full text-xs font-mono transition-colors ${
+                className={
                   currentTag === tag.slug
-                    ? 'bg-terminal-purple text-background'
-                    : 'bg-terminal-gray border border-terminal-border text-foreground/70 hover:text-terminal-purple'
-                }`}
+                    ? `${chipBase} border-slate-600 bg-slate-700 text-white`
+                    : chipInactive
+                }
               >
                 #{tag.name}
               </Link>

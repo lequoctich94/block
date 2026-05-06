@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db/client';
 import {
   posts,
+  postKinds,
   fictionChapters,
   fictionChapterTranslations,
 } from '@/lib/db/schema';
@@ -20,7 +21,10 @@ export async function GET(
     const [post] = await db
       .select({ id: posts.id })
       .from(posts)
-      .where(and(eq(posts.slug, slug), eq(posts.type, 'fiction')));
+      .innerJoin(postKinds, eq(posts.type, postKinds.slug))
+      .where(
+        and(eq(posts.slug, slug), eq(postKinds.supportsChapters, true)),
+      );
 
     if (!post) {
       return NextResponse.json({ error: 'Story not found' }, { status: 404 });

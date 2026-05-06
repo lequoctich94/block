@@ -3,12 +3,21 @@
 import { useState, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 
+interface KindFilterOption {
+  slug: string;
+  label: string;
+}
+
 interface SearchFormProps {
   initialQuery?: string;
   initialType?: string;
   initialCategory?: string;
   initialTag?: string;
   locale: string;
+  kindOptions?: KindFilterOption[];
+  placeholder?: string;
+  submitLabel?: string;
+  allTypesLabel?: string;
 }
 
 export function SearchForm({
@@ -17,6 +26,10 @@ export function SearchForm({
   initialCategory,
   initialTag,
   locale,
+  kindOptions = [],
+  placeholder = 'Search posts…',
+  submitLabel = 'Search',
+  allTypesLabel = 'All kinds',
 }: SearchFormProps) {
   const [query, setQuery] = useState(initialQuery);
   const [type, setType] = useState(initialType || '');
@@ -34,41 +47,39 @@ export function SearchForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="terminal-border rounded-lg p-4 bg-terminal-gray/20">
-      <div className="flex flex-col md:flex-row gap-4">
-        {/* Search Input */}
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-lg border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+    >
+      <div className="flex flex-col gap-4 md:flex-row">
         <div className="flex-1">
-          <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-terminal-green font-mono">
-              {'>'}
-            </span>
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search posts..."
-              className="w-full pl-8 pr-4 py-2 bg-terminal-gray border border-terminal-border rounded-lg text-foreground placeholder:text-foreground/40 font-mono focus:outline-none focus:border-terminal-green transition-colors"
-            />
-          </div>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={placeholder}
+            className="w-full rounded-lg border border-slate-200 bg-[#fafaf9] px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200"
+          />
         </div>
 
-        {/* Type Filter */}
         <select
           value={type}
           onChange={(e) => setType(e.target.value)}
-          className="px-4 py-2 bg-terminal-gray border border-terminal-border rounded-lg text-foreground font-mono text-sm focus:outline-none focus:border-terminal-cyan transition-colors"
+          className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200 md:min-w-[11rem]"
         >
-          <option value="">All Types</option>
-          <option value="science">Science</option>
-          <option value="fiction">Fiction</option>
+          <option value="">{allTypesLabel}</option>
+          {kindOptions.map((k) => (
+            <option key={k.slug} value={k.slug}>
+              {k.label}
+            </option>
+          ))}
         </select>
 
-        {/* Submit Button */}
         <button
           type="submit"
-          className="px-6 py-2 bg-terminal-green text-background rounded-lg font-mono text-sm font-bold hover:bg-terminal-cyan transition-colors"
+          className="rounded-lg border border-slate-800 bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
         >
-          Search
+          {submitLabel}
         </button>
       </div>
     </form>

@@ -2,6 +2,7 @@ import 'dotenv/config';
 import { db } from './client';
 import {
   users,
+  postKinds,
   posts,
   postTranslations,
   categories,
@@ -33,6 +34,28 @@ async function seed() {
       .returning();
 
     console.log('✅ Created admin user');
+
+    await db.insert(postKinds).values([
+      {
+        slug: 'science',
+        labelVi: 'Khoa học',
+        labelEn: 'Science',
+        supportsChapters: false,
+        supportsDifficulty: true,
+        sortOrder: 10,
+        isActive: true,
+      },
+      {
+        slug: 'fiction',
+        labelVi: 'Viễn tưởng',
+        labelEn: 'Fiction',
+        supportsChapters: true,
+        supportsDifficulty: false,
+        sortOrder: 20,
+        isActive: true,
+      },
+    ]);
+    console.log('✅ Created post kinds');
 
     // 2. Create categories
     const [scienceCategory] = await db

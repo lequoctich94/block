@@ -2,12 +2,10 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 
-type PostType = 'science' | 'fiction';
-
 type CategoryRow = {
   id: string;
   slug: string;
-  type: PostType;
+  type: string;
   translations: {
     vi?: { name: string; description: string | null };
     en?: { name: string; description: string | null };
@@ -29,8 +27,15 @@ interface AdminContentPageProps {
   locale: string;
 }
 
+type KindOpt = {
+  slug: string;
+  labelVi: string;
+  labelEn: string;
+};
+
 export function AdminContentPage({ locale }: AdminContentPageProps) {
   const [tab, setTab] = useState<Tab>('categories');
+  const [kinds, setKinds] = useState<KindOpt[]>([]);
   const [categories, setCategories] = useState<CategoryRow[]>([]);
   const [tags, setTags] = useState<TagRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -39,7 +44,7 @@ export function AdminContentPage({ locale }: AdminContentPageProps) {
   const [catForm, setCatForm] = useState({
     id: '' as string | null,
     slug: '',
-    type: 'science' as PostType,
+    type: 'science',
     viName: '',
     viDesc: '',
     enName: '',
@@ -51,6 +56,14 @@ export function AdminContentPage({ locale }: AdminContentPageProps) {
     viName: '',
     enName: '',
   });
+
+  const loadKinds = useCallback(async () => {
+    const res = await fetch('/api/admin/post-kinds', { credentials: 'include' });
+    const json = (await res.json()) as { data?: KindOpt[]; error?: string };
+    if (!res.ok) throw new Error(json.error ?? 'Failed to load kinds');
+    setKinds(json.data ?? []);
+    return json.data ?? [];
+  }, []);
 
   const loadCategories = useCallback(async () => {
     const res = await fetch('/api/admin/categories', { credentials: 'include' });
@@ -70,13 +83,13 @@ export function AdminContentPage({ locale }: AdminContentPageProps) {
     setError(null);
     setLoading(true);
     try {
-      await Promise.all([loadCategories(), loadTags()]);
+      await Promise.all([loadKinds(), loadCategories(), loadTags()]);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Load failed');
     } finally {
       setLoading(false);
     }
-  }, [loadCategories, loadTags]);
+  }, [loadKinds, loadCategories, loadTags]);
 
   useEffect(() => {
     void refresh();
@@ -230,10 +243,19 @@ export function AdminContentPage({ locale }: AdminContentPageProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold text-terminal-green font-mono">
-          {'>'} /admin/content
-        </h1>
+      <div className="flex flex-wrap items-end justify-between gap-6 border-b border-slate-200 pb-6">
+        <header>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+            Administration
+          </p>
+          <h1 className="mt-2 font-serif text-3xl font-medium tracking-tight text-slate-900">
+            Taxonomy
+          </h1>
+          <p className="mt-2 max-w-xl text-sm text-slate-600">
+            Categories sit under a publication kind; tags are shared. Every row stores both
+            Vietnamese and English translations in the API.
+          </p>
+        </header>
         <div className="flex gap-2">
           <button
             type="button"
@@ -261,8 +283,8 @@ export function AdminContentPage({ locale }: AdminContentPageProps) {
       </div>
 
       {error && (
-        <div className="text-red-600 text-sm font-mono terminal-border rounded-lg px-3 py-2 bg-red-50">
-          {'>'} {error}
+        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+          {error}
         </div>
       )}
 
@@ -284,12 +306,15 @@ export function AdminContentPage({ locale }: AdminContentPageProps) {
               <select
                 value={catForm.type}
                 onChange={(ev) =>
-                  setCatForm((s) => ({ ...s, type: ev.target.value as PostType }))
+                  setCatForm((s) => ({ ...s, type: ev.target.value }))
                 }
                 className="w-full px-3 py-2 border border-terminal-border rounded-lg font-mono text-sm"
               >
-                <option value="science">science</option>
-                <option value="fiction">fiction</option>
+                {kinds.map((k) => (
+                  <option key={k.slug} value={k.slug}>
+                    {locale === 'vi' ? k.labelVi : k.labelEn} ({k.slug})
+                  </option>
+                ))}
               </select>
               <p className="text-xs font-mono text-foreground/60">VI</p>
               <input
@@ -470,8 +495,12 @@ export function AdminContentPage({ locale }: AdminContentPageProps) {
         </div>
       )}
 
-      <p className="text-xs text-foreground/50 font-mono">
-        Locale UI: {locale} — API stores both vi and en translations.
+      <p className="text-xs text-slate-500">
+        You are browsing the admin in{' '}
+        <span className="font-medium text-slate-700">
+          {locale === 'vi' ? 'Vietnamese' : locale === 'en' ? 'English' : locale}
+        </span>
+        ; category and tag forms still save both languages.
       </p>
     </div>
   );

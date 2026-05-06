@@ -2,13 +2,15 @@
 
 import { useState, FormEvent } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Header } from '@/components/layout/header';
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const locale = useLocale();
   const searchParams = useSearchParams();
+  const t = useTranslations('admin');
+
   const [usernameOrEmail, setUsernameOrEmail] = useState('admin');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -49,65 +51,59 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="container mx-auto max-w-md px-4 py-12">
-        <div className="terminal-border rounded-lg p-6 bg-terminal-gray/30">
-          <h1 className="text-2xl font-bold text-terminal-green mb-4 font-mono">
-            {'>'} /admin/login
-          </h1>
-          <p className="text-foreground/70 mb-6 text-sm">
-            Enter admin credentials to access the dashboard.
+        <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+            {t('common.administration')}
           </p>
+          <h1 className="mt-3 font-serif text-3xl font-medium tracking-tight text-slate-900">
+            {t('login.title')}
+          </h1>
+          <p className="mb-6 mt-2 text-sm text-slate-600">{t('login.subtitle')}</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label
-                htmlFor="usernameOrEmail"
-                className="block text-xs font-mono text-foreground/60 mb-1"
-              >
-                {'>'} username or email
+              <label htmlFor="usernameOrEmail" className="mb-1 block text-xs font-medium text-slate-600">
+                {t('username')}
               </label>
               <input
                 id="usernameOrEmail"
                 value={usernameOrEmail}
                 onChange={(event) => setUsernameOrEmail(event.target.value)}
-                className="w-full px-3 py-2 bg-terminal-gray border border-terminal-border rounded-lg text-foreground font-mono text-sm focus:outline-none focus:border-terminal-green"
+                className="w-full rounded-lg border border-slate-200 bg-[#fafaf9] px-3 py-2 text-sm text-slate-900 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-100"
                 autoComplete="username"
               />
             </div>
 
             <div>
-              <label
-                htmlFor="password"
-                className="block text-xs font-mono text-foreground/60 mb-1"
-              >
-                {'>'} password
+              <label htmlFor="password" className="mb-1 block text-xs font-medium text-slate-600">
+                {t('login.password')}
               </label>
               <input
                 id="password"
                 type="password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="w-full px-3 py-2 bg-terminal-gray border border-terminal-border rounded-lg text-foreground font-mono text-sm focus:outline-none focus:border-terminal-green"
+                className="w-full rounded-lg border border-slate-200 bg-[#fafaf9] px-3 py-2 text-sm text-slate-900 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-100"
                 autoComplete="current-password"
               />
             </div>
 
             {error && (
-              <div className="text-red-400 text-xs font-mono bg-red-950/40 border border-red-800 rounded px-3 py-2">
-                {'>'} {error}
+              <div className="rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
+                {error}
               </div>
             )}
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full px-4 py-2 bg-terminal-green text-background rounded-lg font-mono text-sm font-bold hover:bg-terminal-cyan transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full rounded-lg border border-slate-800 bg-slate-900 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {loading ? 'Logging in...' : 'Login'}
+              {loading ? t('login.loggingIn') : t('login.loginButton')}
             </button>
 
-            <p className="text-foreground/40 text-[11px] font-mono mt-2">
-              {'>'} Default admin: username <span className="text-terminal-green">admin</span> /
-              password <span className="text-terminal-green">admin123</span>
+            <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+              {t('login.demoHint', { username: 'admin', password: 'admin123' })}
             </p>
           </form>
         </div>
@@ -115,4 +111,3 @@ export default function AdminLoginPage() {
     </div>
   );
 }
-

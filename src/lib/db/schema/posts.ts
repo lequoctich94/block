@@ -9,8 +9,8 @@ import {
   unique,
 } from 'drizzle-orm/pg-core';
 import { users } from './users';
+import { postKinds } from './post-kinds';
 
-export const postTypeEnum = pgEnum('post_type', ['science', 'fiction']);
 export const postStatusEnum = pgEnum('post_status', ['draft', 'published', 'archived']);
 export const languageEnum = pgEnum('language', ['vi', 'en']);
 export const difficultyLevelEnum = pgEnum('difficulty_level', [
@@ -22,7 +22,9 @@ export const difficultyLevelEnum = pgEnum('difficulty_level', [
 export const posts = pgTable('posts', {
   id: uuid('id').defaultRandom().primaryKey(),
   slug: varchar('slug', { length: 255 }).notNull().unique(),
-  type: postTypeEnum('type').notNull(),
+  type: varchar('type', { length: 64 })
+    .notNull()
+    .references(() => postKinds.slug, { onDelete: 'restrict' }),
   status: postStatusEnum('status').notNull().default('draft'),
   authorId: uuid('author_id')
     .notNull()

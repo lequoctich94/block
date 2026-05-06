@@ -4,16 +4,17 @@ import {
   varchar,
   text,
   timestamp,
-  pgEnum,
   unique,
 } from 'drizzle-orm/pg-core';
-import { postTypeEnum } from './posts';
 import { languageEnum } from './posts';
+import { postKinds } from './post-kinds';
 
 export const categories = pgTable('categories', {
   id: uuid('id').defaultRandom().primaryKey(),
   slug: varchar('slug', { length: 255 }).notNull().unique(),
-  type: postTypeEnum('type').notNull(),
+  type: varchar('type', { length: 64 })
+    .notNull()
+    .references(() => postKinds.slug, { onDelete: 'restrict' }),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 });

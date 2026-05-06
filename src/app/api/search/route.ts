@@ -37,8 +37,7 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    // Build base query
-    let query = db
+    const baseQuery = db
       .select({
         id: posts.id,
         slug: posts.slug,
@@ -59,13 +58,12 @@ export async function GET(request: NextRequest) {
       })
       .from(posts)
       .innerJoin(postTranslations, eq(posts.id, postTranslations.postId))
-      .innerJoin(users, eq(posts.authorId, users.id))
-      .where(
-        and(
-          eq(posts.status, 'published'),
-          eq(postTranslations.language, language as 'vi' | 'en')
-        )
-      );
+      .innerJoin(users, eq(posts.authorId, users.id));
+
+    const baseFilters = [
+      eq(posts.status, 'published'),
+      eq(postTranslations.language, language as 'vi' | 'en'),
+    ];
 
     // Add search conditions
     const conditions = [];
@@ -83,7 +81,7 @@ export async function GET(request: NextRequest) {
 
     // Filter by type
     if (type) {
-      conditions.push(eq(posts.type, type as 'science' | 'fiction'));
+      conditions.push(eq(posts.type, type));
     }
 
     // Filter by category
@@ -149,14 +147,7 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    // Apply all conditions
-    if (conditions.length > 0) {
-      const baseConditions = [
-        eq(posts.status, 'published'),
-        eq(postTranslations.language, language as 'vi' | 'en'),
-      ];
-      query = query.where(and(...baseConditions, ...conditions)) as any;
-    }
+    const query = baseQuery.where(and(...baseFilters, ...conditions));
 
     // Get results with pagination
     const results = await query
@@ -165,19 +156,11 @@ export async function GET(request: NextRequest) {
       .offset(offset);
 
     // Get total count (reuse same conditions)
-    const baseCountConditions = [
-      eq(posts.status, 'published'),
-      eq(postTranslations.language, language as 'vi' | 'en'),
-    ];
     const countQuery = db
       .select({ count: sql<number>`count(*)` })
       .from(posts)
       .innerJoin(postTranslations, eq(posts.id, postTranslations.postId))
-      .where(
-        conditions.length > 0
-          ? and(...baseCountConditions, ...conditions)
-          : and(...baseCountConditions)
-      );
+      .where(and(...baseFilters, ...conditions));
 
     const [{ count }] = await countQuery;
 

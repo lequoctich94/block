@@ -24,10 +24,10 @@ export function LanguageSwitcher() {
         <button
           key={loc}
           onClick={() => switchLocale(loc)}
-          className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
+          className={`rounded-md border px-2.5 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
             locale === loc
-              ? 'bg-blue-600 text-white'
-              : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+              ? 'border-slate-800 bg-slate-900 text-white'
+              : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400'
           }`}
         >
           {loc.toUpperCase()}

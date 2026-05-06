@@ -1,5 +1,5 @@
 import { MDXRemote } from 'next-mdx-remote/rsc';
-import { useMDXComponents } from './components';
+import { getMdxComponents } from './components';
 import { processMDXContent } from './process-content';
 
 interface MDXContentProps {
@@ -7,7 +7,7 @@ interface MDXContentProps {
 }
 
 export async function MDXContent({ source }: MDXContentProps) {
-  const components = useMDXComponents({});
+  const components = getMdxComponents({});
   
   // Process code blocks to get highlighted HTML
   const processedSource = await processMDXContent(source);

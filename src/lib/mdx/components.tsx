@@ -1,6 +1,7 @@
 import type { MDXComponents } from 'mdx/types';
 
-export function useMDXComponents(components: MDXComponents): MDXComponents {
+/** Not a React hook — merges default MDX elements with overrides. */
+export function getMdxComponents(components: MDXComponents): MDXComponents {
   return {
     h1: ({ children }) => (
       <h1 className="text-3xl font-bold text-terminal-green mt-10 mb-6 font-mono">

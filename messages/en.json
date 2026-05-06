@@ -10,13 +10,160 @@
   "nav": {
     "home": "Home",
     "posts": "Posts",
+    "search": "Search",
     "about": "About",
     "language": "Language"
   },
+  "headerMenu": {
+    "admin": "Admin",
+    "dashboard": "Dashboard",
+    "posts": "Posts",
+    "taxonomy": "Taxonomy",
+    "publicationKinds": "Publication kinds",
+    "newPost": "New · {slug}"
+  },
+  "postCard": {
+    "readingMinutes": "{n} min",
+    "difficultyBeginner": "Beginner",
+    "difficultyIntermediate": "Intermediate",
+    "difficultyAdvanced": "Advanced"
+  },
+  "admin": {
+    "common": {
+      "administration": "Administration",
+      "loading": "Loading…"
+    },
+    "posts": {
+      "title": "Posts",
+      "subtitle": "Create and edit articles. Manage URL segments, chapters, and difficulty under",
+      "publicationKindsLink": "Publication kinds",
+      "metaLine": "slug: {slug} · {authorLabel}: {author}",
+      "empty": "No posts yet.",
+      "edit": "Edit",
+      "newLabel": "New",
+      "status": "Status",
+      "slug": "Slug",
+      "author": "Author",
+      "delete": "Delete",
+      "deleting": "Deleting…",
+      "confirmDelete": "Delete {type} post \"{slug}\"? This cannot be undone."
+    },
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Enter admin credentials to access the dashboard.",
+      "loggingIn": "Logging in…",
+      "loginButton": "Login",
+      "username": "Username or email",
+      "password": "Password",
+      "demoHint": "Demo account: username {username}, password {password}. Change credentials in production."
+    }
+  },
+  "adminDashboard": {
+    "eyebrow": "Editorial console",
+    "title": "Administration",
+    "intro": "Signed in as {username}. Use the shortcuts below to manage manuscripts, taxonomy, and how kinds appear on the public site.",
+    "shortcutOpen": "Open",
+    "shortcutContinue": "Continue",
+    "ariaShortcuts": "Shortcuts",
+    "postsTitle": "Posts",
+    "postsSummary": "Compose and revise articles across all active publication kinds.",
+    "kindsTitle": "Publication kinds",
+    "kindsSummary": "URL segments, bilingual labels, and whether kinds support chapters or difficulty.",
+    "taxonomyTitle": "Taxonomy",
+    "taxonomySummary": "Categories, tags, and translations that structure the public catalogue."
+  },
   "home": {
-    "title": "Block Khoa Hoc",
-    "subtitle": "Blog Platform - Under Development",
-    "description": "🚀 Next.js 14 + TypeScript + Tailwind CSS"
+    "title": "Block Khoa Học",
+    "subtitle": "Notes and short-form science writing",
+    "description": "Readable dispatches on ideas, sources worth citing, and entry points into each section of the site.",
+    "eyebrow": "Web journal",
+    "latestHeading": "Recent posts",
+    "sectionsHeading": "Sections",
+    "sectionsLead": "Browse by content area; some kinds use chapters, others read as a single stream.",
+    "sectionChapters": "Serialized with chapters",
+    "sectionReading": "Continuous reading",
+    "sectionCta": "Open section",
+    "noPosts": "No published posts yet.",
+    "noPostsHint": "Local dev: npm run db:seed"
+  },
+  "kindList": {
+    "noPosts": "No posts in this section yet.",
+    "leadSerialized": "Chapter-based serials and posts for this publication kind.",
+    "leadStandalone": "Standalone articles filed under this section."
+  },
+  "search": {
+    "heroEyebrow": "Explore the archive",
+    "title": "Search",
+    "subtitle": "Filter articles by keywords, publication kind, category, or tag.",
+    "resultCount": "{count} results",
+    "foundQuery": " for “{q}”",
+    "noResults": "No matching results.",
+    "tryDifferent": "Try different keywords or filters.",
+    "enterQuery": "Enter a query or choose filters to begin.",
+    "enterHint": "Search titles, bodies, categories, or tags.",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}",
+    "placeholder": "Search posts…",
+    "submit": "Search",
+    "allTypes": "All kinds",
+    "activeFilters": "Active filters",
+    "categories": "Categories",
+    "tags": "Tags"
+  },
+  "postDetail": {
+    "introduction": "Introduction",
+    "chapters": "Chapters",
+    "chapterN": "Chapter {n}",
+    "minRead": "{n} min read",
+    "chapterCount": "{n} chapters"
+  },
+  "chapter": {
+    "breadcrumbKind": "{kind}",
+    "chapterLabel": "Chapter {n}"
+  },
+  "chapterNav": {
+    "prev": "Previous chapter",
+    "next": "Next chapter",
+    "noPrev": "No previous chapter",
+    "noNext": "No next chapter",
+    "position": "Chapter {current} of {total}",
+    "allChapters": "All chapters"
+  },
+  "about": {
+    "eyebrow": "Site",
+    "title": "About",
+    "lead": "Block Khoa Học — notes and essays on science, technology, and long-form fiction.",
+    "missionTitle": "Mission",
+    "mission1": "A personal space to explain intricate science using language that resonates with technically minded readers.",
+    "mission2": "Science belongs outside the lab too: code, algorithms, and clear visuals keep ideas approachable.",
+    "whatTitle": "What we publish",
+    "scienceTitle": "Science writing",
+    "scienceBody": "Concepts—from physics and math to biology and astronomy—through code sketches, algorithms, and light visuals.",
+    "fictionTitle": "Fiction & serials",
+    "fictionBody": "Stories and chapter-based series on technology, AI, space, and speculative futures.",
+    "techTitle": "Stack",
+    "tech1": "Next.js (App Router)",
+    "tech2": "TypeScript",
+    "tech3": "Tailwind CSS",
+    "tech4": "PostgreSQL",
+    "tech5": "Drizzle ORM",
+    "tech6": "next-intl (i18n)",
+    "featuresTitle": "Features",
+    "f1": "Bilingual (Vietnamese / English)",
+    "f2": "Minimal reader-first layout",
+    "f3": "Highlighted code blocks in articles",
+    "f4": "Responsive layout",
+    "f5": "Chapter-based fiction workflows",
+    "f6": "Baseline SEO tooling",
+    "contactTitle": "Contact",
+    "contactIntro": "Questions or collaboration—reach out via:",
+    "contactEmailLabel": "Email",
+    "contactGithubLabel": "GitHub",
+    "email": "admin@blockkhoahoc.com",
+    "github": "github.com/lequoctich94/block",
+    "footer": "Built to share science and technology writing.",
+    "version": "block-khoahoc v0.1.0"
   }
 }
 

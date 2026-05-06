@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
       .where(
         and(
           eq(categoryTranslations.language, language as 'vi' | 'en'),
-          type ? eq(categories.type, type as 'science' | 'fiction') : undefined
+          type ? eq(categories.type, type) : undefined
         )
       );
 

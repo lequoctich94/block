@@ -4,6 +4,7 @@ import { getAdminSession } from '@/lib/auth/session';
 import {
   posts,
   postTranslations,
+  postKinds,
   categories,
   categoryTranslations,
   tags,
@@ -17,7 +18,6 @@ import { and, asc, eq, inArray } from 'drizzle-orm';
 import { AdminPostForm } from '@/components/admin/admin-post-form';
 
 type Locale = 'vi' | 'en';
-type PostType = 'science' | 'fiction';
 type PostStatus = 'draft' | 'published' | 'archived';
 
 function toLocalDateTimeInput(value: Date | null): string {
@@ -55,7 +55,20 @@ export default async function AdminPostEditPage({
     redirect(`/${locale}/admin/posts`);
   }
 
-  const postType = post.type as PostType;
+  const postType = post.type;
+
+  const [kindMeta] = await db
+    .select({
+      slug: postKinds.slug,
+      supportsChapters: postKinds.supportsChapters,
+      supportsDifficulty: postKinds.supportsDifficulty,
+    })
+    .from(postKinds)
+    .where(eq(postKinds.slug, post.type))
+    .limit(1);
+
+  const supportsChapters = kindMeta?.supportsChapters ?? false;
+  const supportsDifficulty = kindMeta?.supportsDifficulty ?? false;
 
   const [viTr, enTr] = await Promise.all([
     db
@@ -140,7 +153,7 @@ export default async function AdminPostEditPage({
         };
       }>
     | undefined;
-  if (postType === 'fiction') {
+  if (supportsChapters) {
     const chaptersBase = await db
       .select({
         id: fictionChapters.id,
@@ -245,9 +258,7 @@ export default async function AdminPostEditPage({
             metaDescription: vi.metaDescription ?? '',
             readingTime: vi.readingTime ?? 0,
             difficultyLevel:
-              postType === 'science'
-                ? (vi.difficultyLevel ?? 'intermediate')
-                : undefined,
+              supportsDifficulty ? (vi.difficultyLevel ?? 'intermediate') : undefined,
           },
           en: {
             title: en.title,
@@ -257,13 +268,13 @@ export default async function AdminPostEditPage({
             metaDescription: en.metaDescription ?? '',
             readingTime: en.readingTime ?? 0,
             difficultyLevel:
-              postType === 'science'
-                ? (en.difficultyLevel ?? 'intermediate')
-                : undefined,
+              supportsDifficulty ? (en.difficultyLevel ?? 'intermediate') : undefined,
           },
         },
-        chapters: postType === 'fiction' ? chapters : undefined,
+        chapters: supportsChapters ? chapters : undefined,
       }}
+      supportsChapters={supportsChapters}
+      supportsDifficulty={supportsDifficulty}
       categoriesOptions={categoriesOptions.map((c) => ({
         id: c.id,
         slug: c.slug,
