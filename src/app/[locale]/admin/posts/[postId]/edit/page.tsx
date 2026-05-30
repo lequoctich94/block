@@ -45,6 +45,7 @@ export default async function AdminPostEditPage({
       type: posts.type,
       status: posts.status,
       featuredImageUrl: posts.featuredImageUrl,
+      isSpotlight: posts.isSpotlight,
       publishedAt: posts.publishedAt,
     })
     .from(posts)
@@ -246,6 +247,7 @@ export default async function AdminPostEditPage({
         slug: post.slug,
         status: post.status as PostStatus,
         featuredImageUrl: post.featuredImageUrl ?? '',
+        isSpotlight: post.isSpotlight,
         publishedAt: toLocalDateTimeInput(post.publishedAt),
         categories: categoriesSelected,
         tagIds: tagIdsSelected,

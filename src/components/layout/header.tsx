@@ -20,7 +20,9 @@ export function Header() {
 
   const [locale, setLocale] = useState<string>(routing.defaultLocale);
   const [kinds, setKinds] = useState<PublicKind[]>([]);
+  const [sectionsOpen, setSectionsOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
+  const sectionsMenuRef = useRef<HTMLDivElement | null>(null);
   const adminMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -35,6 +37,20 @@ export function Header() {
       .then((j: { data?: PublicKind[] }) => setKinds(j.data ?? []))
       .catch(() => setKinds([]));
   }, []);
+
+  useEffect(() => {
+    if (!sectionsOpen) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      const el = sectionsMenuRef.current;
+      if (!el) return;
+      if (event.target instanceof Node && el.contains(event.target)) return;
+      setSectionsOpen(false);
+    };
+
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [sectionsOpen]);
 
   useEffect(() => {
     if (!adminOpen) return;
@@ -64,19 +80,75 @@ export function Header() {
           </Link>
 
           <nav className="order-last flex w-full flex-wrap items-center justify-end gap-x-6 gap-y-2 md:order-none md:flex-1 md:w-auto">
-            {kinds.map((k) => {
-              const label = isVi ? k.labelVi : k.labelEn;
-              return (
-                <Link
-                  key={k.slug}
-                  href={`/${locale}/${k.slug}`}
-                  className="text-sm font-medium text-slate-700 transition-colors hover:text-slate-950"
-                  title={`/${k.slug}`}
+            <Link
+              href={`/${locale}`}
+              aria-label={tn('home')}
+              title={tn('home')}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                className="h-5 w-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M3 10.5L12 3l9 7.5M5 9.75V20a1 1 0 001 1h4v-5.5h4V21h4a1 1 0 001-1V9.75"
+                />
+              </svg>
+            </Link>
+            {kinds.length > 0 && (
+              <div className="relative" ref={sectionsMenuRef}>
+                <button
+                  type="button"
+                  onClick={() => setSectionsOpen((v) => !v)}
+                  aria-expanded={sectionsOpen}
+                  aria-haspopup="menu"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950"
                 >
-                  {label}
-                </Link>
-              );
-            })}
+                  {tn('sections')}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    className={`h-4 w-4 transition-transform ${sectionsOpen ? 'rotate-180' : ''}`}
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </button>
+
+                {sectionsOpen && (
+                  <div
+                    role="menu"
+                    className="absolute left-0 z-50 mt-2 min-w-[12rem] rounded-lg border border-slate-200 bg-white p-2 shadow-lg"
+                  >
+                    {kinds.map((k) => {
+                      const label = isVi ? k.labelVi : k.labelEn;
+                      return (
+                        <Link
+                          key={k.slug}
+                          role="menuitem"
+                          href={`/${locale}/${k.slug}`}
+                          onClick={() => setSectionsOpen(false)}
+                          className="block rounded-md px-3 py-2 text-sm text-slate-800 transition-colors hover:bg-slate-100"
+                          title={`/${k.slug}`}
+                        >
+                          {label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
             <Link
               href={`/${locale}/search`}
               className="text-sm font-medium text-slate-700 transition-colors hover:text-slate-950"
@@ -124,6 +196,13 @@ export function Header() {
                     className="block rounded-md px-3 py-2 text-sm text-slate-800 transition-colors hover:bg-slate-100"
                   >
                     {th('taxonomy')}
+                  </Link>
+                  <Link
+                    href={`/${locale}/admin/media`}
+                    onClick={() => setAdminOpen(false)}
+                    className="block rounded-md px-3 py-2 text-sm text-slate-800 transition-colors hover:bg-slate-100"
+                  >
+                    {th('media')}
                   </Link>
                   <Link
                     href={`/${locale}/admin/post-kinds`}

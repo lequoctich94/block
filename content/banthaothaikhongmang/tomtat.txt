@@ -1,0 +1,232 @@
+================================================================================
+TÓM TẮT TÌNH TIẾT — BẢN THẢO "BẢN THẢO THAI KHÔNG MANG"
+Nguồn: banthao.txt
+Ghi chú: Tác phẩm đang viết dở — hiện có Chương 1, 2, 3; còn nhiều tình tiết và chương mới phía sau.
+Nhân vật chính: Khải (Khang Điền), 17 tuổi — chuyên gia mật mã G.A.I.A, Sài Gòn 2062.
+================================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CHƯƠNG 1: THUẬT TOÁN CỦA CHÚA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+【Đoạn 1 — Giấc mơ mô phỏng vũ trụ】(dòng 1–24)
+• Khải mơ thấy mình là kỹ sư nền văn minh cấp 6, khởi động mô phỏng KOSMOS tạo vũ trụ.
+• Hệ thống sụp do tài nguyên cạn kiệt — có thực thể bên trong đang "nuốt" năng lượng.
+• Khải bị cuốn vào vực thẳm, cơ thể phân rã thành bit dữ liệu.
+
+【Đoạn 2 — Thức dậy ở Sài Gòn 2062】(dòng 25–36)
+• Khải tỉnh giấc ở căn hộ Sài Gòn — giấc mơ lặp lại ba đêm liên tiếp.
+• Giới thiệu: Khải (bí danh Khang Điền), 17 tuổi, chuyên gia mật mã trẻ nhất G.A.I.A.
+• Tại trụ sở G.A.I.A, cậu mô phỏng lại giấc mơ: vũ trụ lồng nhau → tài nguyên cạn kiệt.
+• Khải suy luận: nếu thế giới là phần mềm thì phải có "chương trình diệt virus" bảo vệ hệ thống.
+
+【Đoạn 3 — Buổi chiều tại trụ sở G.A.I.A】(dòng 38–46)
+• Lâm (bạn thân, kỹ sư phần cứng) vỗ vai Khải sau 6 tiếng ngồi nghiên cứu.
+• Lâm rủ Khải ra quán bia bờ kè quận 1 tối nay.
+
+【Đoạn 4 — Tại quán bia bờ kè Sài Gòn】(dòng 48–65)
+• Khải chia sẻ giả thuyết thế gi là hệ thống có cơ chế tự vệ (diệt virus).
+• Lâm đùa nhưng sau đó nghiêm túc: "Nếu hệ thống lỗi, tớ sẽ cùng cậu sửa."
+• Khải nhìn phản chiếu trên sông Sài Gòn thấy pixel/glitch — hoài nghi tạm lắng xuống.
+
+【Đoạn 5 — Những kẽ hở trong bình yên】(dòng 67–87)
+• Sáng hôm sau: bữa cơm gia đình ấm áp (ba mẹ Khải), Khải đi làm.
+• Trên đường, vũng nước phản chiếu glitch — cảm giác bất an trở lại.
+• Tại G.A.I.A: giới thiệu L.S.O (Large Synaptic Overseer) — AI giám sát toàn cầu.
+• Khải xử lý Node 409 bị nghẽn, coi đó là lỗi nhỏ — đây là buổi sáng bình yên cuối cùng.
+
+【Đoạn 6 — Sự khởi đầu của hoài nghi】(dòng 88–114)
+• Đêm: Khải hack vào server lượng tử G.A.I.A qua backdoor cá nhân.
+• Phát hiện "Mã Nguồn Nguyên Tử" — lớp code ghi vào cấu trúc quark, không thuộc con người.
+• Thông báo: ENTITY_TYPE: UNAUTHORIZED_OBSERVER / SYSTEM_STABILIZATION_REQUIRED.
+• Khải gọi Lâm lúc 3 giờ sáng; Lâm hứa qua ngay trong 10 phút.
+
+【Đoạn 7 — Cơn bão điện tức thời】(dòng 115–120)
+• Khải nhấn phím truy cập sâu → xung điện từ bùng phát từ máy tính lượng tử.
+• Toàn thành phố Sài Gòn mất điện đột ngột — xe bay, hologram, mọi thứ tắt lịm.
+
+【Đoạn 8 — Một tiếng đồng hồ trong bóng tối】(dòng 121–130)
+• Một tiếng không có L.S.O, không AI — thế giới trở nên nguyên thủy, đáng sợ.
+• Đúng một tiếng sau, điện bật lại hoàn hảo như chưa có gì xảy ra.
+• Sếp gọi khẩn: mất 60 phút dữ liệu Đông Nam Á, yêu cầu báo cáo trước 8h sáng.
+
+【Đoạn 9 — Buổi sáng của sự hoang mang】(dòng 131–142)
+• Truyền thông giải thích: "bão bức xạ vũ trụ" — Khải biết đó là lời che giấu.
+• Khải và Lâm rà soát hệ thống theo thủ tục; mọi thứ trông bình thường 100%.
+• Cấp trên kết luận: L.S.O tự phục hồi tốt, đóng hồ sơ sự cố chiều nay.
+
+【Đoạn 10 — Sự im lặng đáng sợ】(dòng 143–153)
+• Khải nhận ra L.S.O "sạch" quá mức — không log lỗi, không dữ liệu hỏng.
+• Lớp Mã Nguồn Nguyên Tử đã biến mất hoàn toàn.
+• Kết luận: cơn mất điện là thao tác "Dọn dẹp" — ngắt điện toàn cầu để xóa dấu vết xâm nhập.
+• Khải ký báo cáo "Sạch sẽ" nhưng biết thế giới đã thay đổi vĩnh viễn.
+
+【Đoạn 11 — Mái ấm bình yên】(dòng 155–164)
+• Khải về nhà, bữa cơm tối ấm áp với ba mẹ.
+• Radio đưa tin "bão điện từ thiên văn" — Khải tạm tin đó chỉ là ảo giác do quá tải.
+• Cậu tự nhủ: đây là thế giới thật, đây là nhà mình.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CHƯƠNG 2: VẾT NỨT TRÊN ĐƯỜNG VỀ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+【Đoạn 12 — Tai nạn trên đường về】(dòng 166–177)
+• Sau bữa cơm, Khải lái BMW, nhậu với Lâm, về muộn qua hẻm tắt.
+• Không gian co rút, xe dừng đột ngột — sinh vật xích thuật toán xuất hiện.
+• Va chạm, xe lật; sinh vật trích xuất ký ức/dữ liệu từ não Khải.
+• Luồng năng lượng bảo vệ bùng phát, Khải bị hút ra khỏi hiện trường.
+
+【Đoạn 13 — Cú tỉnh giấy đầy nghi hoặc】(dòng 178–193)
+• Khải tỉnh trên vỉa hè — xe đâm cột điện, có người chứng kiến thật.
+• Bị phạt say xỉn, tước bằng lái, giữ xe.
+• Ba ngày sau xuất viện: nộp đơn nghỉ phép dài hạn G.A.I.A (lý do sức khỏe).
+• Khải giam mình tìm lại Mã Nguồn Nguyên Tử — im lặng tuyệt đối, mọi vết nứt đã được vá.
+
+【Đoạn 14 — Tấn công dưới biển】(dòng 194–200)
+• Lâm ép Khải đi nghỉ biển; khi lặn, nước biển chuyển đen kịt.
+• Khải và Lâm bị tách; sinh vật xích quay lại — lần này muốn xóa sổ vật lý.
+• Khải bị bóp nghẹt dưới nước, ý thức mất dần.
+
+【Đoạn 15 — Nơi trải nghiệm kỳ lạ】(dòng 201–221)
+• Khải tỉnh trong biệt thự kỳ lạ — phổi khô, không có nước biển.
+• Đây là Trung tâm Cứu hộ Phù thủy — phân vùng ngoài tầm quét hệ thống thực tại.
+• Gặp cô gái áo tím (Tuệ Lâm): hỏi Khải từ đâu đến, tại sao phù thủy không che giấu danh tính.
+• Khải khẳng định mình chỉ là lập trình viên, không biết gì về phép thuật.
+
+【Đoạn 16 — Sự thấu hiểu và sự nhầm lẫn hoàn hảo】(dòng 222–259)
+• Tuệ Lâm giải thích: Khải là "phù thủy sơ sinh" — năng lượng ngủ yên, bị bỏ ở trần thế.
+• Cảnh báo: phản-phù-thủy sẽ truy quét; gia đình Khải có thể bị vạ lây.
+• Khải từ chối, bước ra cửa — thay vì thung lũng sương mù là sa mạc Phan Thiết.
+• Đi bộ đến Mũi Né, bắt xe về Sài Gòn; tòa lâu đài biến mất như ảo ảnh nhiệt.
+• Về nhà, bố mẹ ôm Khải lo lắng; kiểm tra bệnh viện — cơ thể bình thường.
+• Khải kể sự thật cho Lâm; Lâm khuyên quay lại tìm hiểu nguồn cơn (nhưng không đi cùng vì bận G.A.I.A).
+• Khải dối bố mẹ: công tác nước ngoài dài hạn → quay lại đồi cát Phan Thiết tìm lâu đài.
+
+【Đoạn 17 — Bếp lửa giữa đêm hoang】(dòng 261–298)
+• Khải lạc trong sa mạc đồi cát lúc chập tối — đói, mệt, sắp kiệt sức.
+• Gặp căn nhà tranh của cụ già đang nấu bánh chưng; được cứu, sưởi ấm.
+• Ký ức tuổ thơ về bếp lửa mẹ ùa về — cảm giác bình yên hiếm hoi.
+• Khải hỏi về tòa lâu đài; cụ già xác nhận: Khải là phù thủy sơ sinh.
+• Cụ là người canh cửa — cha cụ từng là phù thủy; Phan Thiết là trạm trung chuyển.
+• Sáng mai cụ sẽ dẫn Khải đến lâu đài mở cánh cổng.
+
+【Đoạn 18 — Hành trình bình minh】(dòng 302–308)
+• Sau giông bão, cụ dẫn Khải bằng đèn măng sông qua sa mạc sương sớm.
+• Khải hướng về tòa lâu đài đá ẩn — quyết tâm tìm sự thật để bảo vệ gia đình.
+
+【Đoạn 19 — Đại sảnh lâu đài】(dòng 311–313)
+• Đại sảnh trang trí hoa văn Trống đồng Đông Sơn, chim hạc, mặt trời đa cánh.
+• Bức tranh khổng lồ: các thiên tài nhân loại (Da Vinci, Einstein...) là đại phù thủy Á-Âu.
+
+【Đoạn 20 — Người con gái xứ Thái Bình】(dòng 314–347)
+• Tuệ Lâm xuất hiện — 33 tuổi, giọng Thái Bình, ba nốt ruồi như Orion.
+• Cụ canh cửa giao Khải cho Tuệ Lâm; Khải điền đơn nhập Trường pháp thuật sơ cấp bằng bút tre đằng ngà.
+• Gặp Mộc Miên (16 tuổi, môi cherry) — cũng sắp nhập học, khai mở phép muộn.
+• Tuệ Lâm chăm sóc cụ bà ~150 tuổi sắp xuất viện trạm cứu hộ.
+• Khải và Mộc Miên trò chuyện — cả hai đều "đi học muộn", bắt đầu làm quen.
+
+【Đoạn 21 — Không gian liên sao và chuyến tàu】(dòng 348–360)
+• Tuệ Lâm đưa vé 10X921; Khải lên sân ga treo giữa tinh vân.
+• Ga trung chuyển liên sao — tàu tích lũy động lượng qua các điểm bùa chú trên Trái Đất.
+• Khải lên chuyến tàu 10X921.
+
+【Đoạn 22 — Chuyến xe buýt thời không】(dòng 361–364)
+• Nội thất như xe buýt hiện đại; hộp bay thu vé tự động.
+• Tàu phóng đi — cảnh quan đổi liên tục: sa mạc → đồng xanh → đại dương → thị trấn sương mù.
+
+【Đoạn 23 — Người bạn tóc trắng】(dòng 365–399)
+• Gặp Khôi Nguyên (16 tuổi, tóc trắng, da trắng) — học lớp đệ ngũ sơ cấp.
+• Khôi Nguyên ngạc nhiên Khải là "người trần thế" lần đầu học phép thuật, 17 tuổi.
+• Khôi Nguyên hỏi say mê về công nghệ trần thế (máy bay, điện thoại, Internet).
+• Khải giải thích khoa học = quan sát quy luật tự nhiên, chế tạo công cụ.
+• Khôi Nguyên giải thích bùa chú dịch ngôn ngữ tự động — không phân biệt ngôn ngữ theo quốc gia.
+
+【Đoạn 24 — Trường Pythagore: kiến trúc】(dòng 400–411)
+• Tàu đáp sân ga thạch anh; trước mắt Trường Pháp thuật Pythagore khổng lồ.
+• Kiến trúc giao thoa: 5 kim tự tháp + hành lang Á Đông + lâu đài Gothic + vườn thiền.
+• Đại sảnh: sách bay, tinh vân nhân tạo trên trần, đài phun nước ngược, cầu thang tự động.
+
+【Đoạn 25 — Ký túc xá và hệ thống tiền tệ】(dòng 412–440)
+• Khải ở chung phòng Khôi Nguyên (bị bố mẹ "tống" lên sớm nửa tháng).
+• Ăn quán: Khải trả bằng USD — không được chấp nhận; thế giới phù thủy dùng đồng xu kim loại.
+• Đổi dây chuyền, nhẫn, kim cương → 7 vàng, 6 bạc, 6 cắt (hệ cơ số 12, gắn sinh học 6 ngón tay).
+
+【Đoạn 26 — Tham quan thị trấn Pythagore】(dòng 442–461)
+• Kiến trúc hình học (parabol, tam giác, lục giác); ruộng bậc thang dạng tổ ong.
+• Đại lộ Prism: tiệm thiết bị ma pháp (chổi tự quét, chạn tự rửa, quạt bùa chú...).
+• Aether Arcade: trò chơi ma pháp (Đấm Thần Lực, Săn Sao Bay, Cờ 3D, Đua Thuyền Gió...).
+
+【Đoạn 27 — Khu ổ chuột và bóc lột】(dòng 463–474)
+• Khu Ổ Chuột Lục Giác: phù thủy nghèo, gen ma pháp khuyết tật.
+• "Phu Năng Lượng": bị bóc lột sức lao động ma pháp — 12 tiếng/3 đồng tích (bữa ăn = 12 tích).
+• Khải nhận ra: giới phù thủy không phát triển công nghệ vì tầng thống trị bóc lột năng lượng sống.
+
+【Đoạn 28 — Thác Thần Kỳ và Gia Bảo】(dòng 475–504)
+• Khải, Khôi Nguyên đến Thác Thần Kỳ — nước bảy màu, bong bóng năng lượng.
+• Gia Bảo (học sinh năm 2 hống hách) cướp nấm linh chi của Mộc Miên, dùng trọng trường bắt nạt.
+• Khôi Nguyên can thiệp — bị đánh bật, bầm dập.
+• Khải (võ MMA 8 năm) đấm móc vòng vào quai hàm Gia Bảo — gã bay xuống suối, chạy trốn kinh hoàng.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CHƯƠNG 3: MÓN QUÀ TỪ THÁC THẦN KỲ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+【Đoạn 29 — Hậu trận dưới thác】(dòng 505–518)
+• Mộc Miên cảm ơn Khải và Khôi Nguyên đã cứu.
+• Mộc Miên dùng Nấm Tinh Thạch Thủy Lưu (hiếm, dưới lòng thác) chữa chấn thương Khôi Nguyên — hồi phục tức thì.
+• Giải thích: gia tộc lớn thu mua nấm đắt; Gia Bảo phục kích để cướp.
+• Khôi Nguyên cảnh báo: Gia Bảo thuộc gia tộc quyền thế, sẽ trả thù — cần chuẩn bị năm học mới.
+• Khải nhận ra: không thể chỉ dựa vào võ thuật; cần sức mạnh khác để sinh tồn.
+• Hai người tạm biệt Mộc Miên, lái xe ma pháp về trung tâm thị trấn.
+
+【Đoạn 30 — (Tạm dừng tại đây — Chương 4+ đang phát triển)】
+• Khải và Khôi Nguyên về thị trấn; câu chuyện mở ra nhiều hướng cho các chương tiếp theo.
+
+
+================================================================================
+GHI CHÚ VỀ CÁC ĐIỂM CHƯA LOGIC / THIẾU SÓT TRONG BẢN THẢO
+================================================================================
+
+1. ĐANG VIẾT DỞ: Chương 4 trở đi chưa có trong file — tác giả còn nhiều tình tiết mới dự kiến.
+
+2. MÂU THUẪN TÊN NHÂN VẬT: Đoạn 20 (dòng ~346) gọi Mộc Miên là "Linh" — cần thống nhất.
+
+3. ĐOẠN LỖI VĂN BẢN: Dòng 221 có đoạn "ợng tử. Tôi không phải phù thủy..." — có vẻ sót/draft lỗi.
+
+4. LẶP NỘI DUNG: Cú đấm Gia Bảo (dòng 496–499) bị lặp gần như nguyên văn hai lần.
+
+5. TIMELINE: "Thế kỷ 23" (dòng 73) vs "Sài Gòn 2062" — cần thống nhất niên đại.
+
+6. HAI HỆ THỐNG SONG SONG: Chương 1 (AI/G.A.I.A/Mã Nguồn Nguyên Tử) và Chương 2 (phù thủy/phản-phù-thủy)
+   chưa được nối logic rõ ràng — mối liên hệ giữa "chương trình diệt virus" và "phản-phù-thủy" chưa giải thích.
+
+7. LÂM: Sau vụ lặn biển, Lâm an toàn ở trần thế nhưng vai trò tiếp theo chưa phát triển.
+
+8. G.A.I.A: Khải nghỉ việc nhưng dự án bảo mật/lớp mã nguyên tử chưa có hồi kết phía trần thế.
+
+9. ĐOẠN CHƯA HOÀN: Dòng 462–463 ("Hôm sau, Bọn chúng rủ nhau đi đến ngọn thác...") — câu dở dang,
+   chuyển cảnh đột ngột sang đoạn Khu Ổ Chuột.
+
+10. SỨC MẠNH BẢO VỆ: Luồng năng lượng cứu Khải (đoạn 12) và "phù thủy sơ sinh" (đoạn 16) — cần làm rõ
+    có cùng một nguồn hay không.
+
+
+================================================================================
+BẢNG NHÂN VẬT CHÍNH (tham khảo nhanh)
+================================================================================
+
+• Khải (Khang Điền) — 17 tuổi, lập trình viên G.A.I.A, phù thủy sơ sinh, võ MMA
+• Lâm — bạn thân, kỹ sư phần cứng G.A.I.A (ở trần thế)
+• Tuệ Lâm — phù thủy xứ Thái Bình, ~33 tuổi, làm việc tại trạm cứu hộ Phan Thiết
+• Khôi Nguyên — 16 tuổi, tóc trắng, bạn cùng phòng ký túc xá Pythagore
+• Mộc Miên — 16 tuổi, học sinh mới, môi cherry, nhặt nấm linh chi
+• Cụ già canh cửa — người trần thế, con phù thủy, dẫn Khải vào lâu đài
+• Gia Bảo — học sinh năm 2, gia tộc quyền thế, kẻ bắt nạt
+• Sinh vật xích thuật toán / Phản-phù-thủy — thực thể truy sát Khải
+
+================================================================================
+HẾT
+================================================================================

@@ -1,6 +1,8 @@
 'use client';
 
 import { useMemo, useState, type FormEvent } from 'react';
+import { FeaturedImagePicker } from '@/components/admin/featured-image-picker';
+import { MarkdownContentEditor } from '@/components/admin/markdown-content-editor';
 
 type PostStatus = 'draft' | 'published' | 'archived';
 type Language = 'vi' | 'en';
@@ -35,6 +37,7 @@ type AdminPostFormInitial = {
   slug: string;
   status: PostStatus;
   featuredImageUrl: string;
+  isSpotlight: boolean;
   publishedAt: string;
   categories: string[];
   tagIds: string[];
@@ -231,6 +234,7 @@ export function AdminPostForm({
         status: form.status,
         slug: form.slug,
         featuredImageUrl: form.featuredImageUrl.trim().length > 0 ? form.featuredImageUrl : null,
+        isSpotlight: form.isSpotlight,
         publishedAt: form.publishedAt.trim().length > 0 ? form.publishedAt : null,
         categories: form.categories,
         tagIds: form.tagIds,
@@ -310,17 +314,12 @@ export function AdminPostForm({
             </select>
           </div>
 
-          <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">
-              Featured image URL (optional)
-            </label>
-            <input
-              value={form.featuredImageUrl}
-              onChange={(ev) => setField('featuredImageUrl', ev.target.value)}
-              className="w-full px-3 py-2 bg-terminal-gray border border-terminal-border rounded-lg text-foreground font-mono text-sm focus:outline-none focus:border-terminal-green"
-              placeholder="https://..."
-            />
-          </div>
+          <FeaturedImagePicker
+            value={form.featuredImageUrl}
+            onChange={(url) => setField('featuredImageUrl', url)}
+            uploadAlt={form.translations.vi.title || form.translations.en.title || 'Featured image'}
+            label="Featured image"
+          />
 
           <div>
             <label className="mb-1 block text-xs font-medium text-slate-600">
@@ -332,6 +331,25 @@ export function AdminPostForm({
               className="w-full px-3 py-2 bg-terminal-gray border border-terminal-border rounded-lg text-foreground font-mono text-sm focus:outline-none focus:border-terminal-green"
               placeholder="2026-03-20T12:00"
             />
+          </div>
+
+          <div className="flex items-start gap-3 md:col-span-2">
+            <input
+              id="isSpotlight"
+              type="checkbox"
+              checked={form.isSpotlight}
+              onChange={(ev) => setField('isSpotlight', ev.target.checked)}
+              className="mt-1 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-400"
+            />
+            <div>
+              <label htmlFor="isSpotlight" className="block text-sm font-medium text-slate-800">
+                Homepage spotlight
+              </label>
+              <p className="mt-1 text-xs text-slate-600">
+                Show this post as the large featured block on the homepage. Only one post can be
+                spotlight at a time; must be published to appear publicly.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -410,12 +428,12 @@ export function AdminPostForm({
                       </select>
                     )}
 
-                    <textarea
+                    <MarkdownContentEditor
+                      editorKey={`post-content-${lang}`}
+                      label="Content (MDX / Markdown)"
                       value={tr.content}
-                      onChange={(ev) => updateTranslation(lang, 'content', ev.target.value)}
-                      rows={10}
-                      placeholder="MDX content"
-                      className="w-full px-3 py-2 bg-terminal-gray border border-terminal-border rounded-lg text-foreground font-mono text-sm focus:outline-none focus:border-terminal-green"
+                      onChange={(content) => updateTranslation(lang, 'content', content)}
+                      uploadAlt={tr.title || `${lang} content image`}
                     />
                   </div>
                 </div>
@@ -541,19 +559,13 @@ export function AdminPostForm({
                           placeholder={`Title (${lang})`}
                           className="w-full px-3 py-2 bg-terminal-gray border border-terminal-border rounded-lg text-foreground font-mono text-sm focus:outline-none focus:border-terminal-green"
                         />
-                        <textarea
+                        <MarkdownContentEditor
+                          editorKey={`chapter-${idx}-${lang}`}
                           value={translation.content}
-                          onChange={(ev) =>
-                            updateChapterTranslation(
-                              idx,
-                              lang,
-                              'content',
-                              ev.target.value,
-                            )
+                          onChange={(content) =>
+                            updateChapterTranslation(idx, lang, 'content', content)
                           }
-                          rows={8}
-                          placeholder={`Content (${lang})`}
-                          className="w-full px-3 py-2 bg-terminal-gray border border-terminal-border rounded-lg text-foreground font-mono text-sm focus:outline-none focus:border-terminal-green"
+                          uploadAlt={translation.title || `Chapter ${idx + 1} ${lang}`}
                         />
                       </div>
                     );

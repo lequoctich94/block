@@ -19,6 +19,7 @@ import {
   parseMaybeDate,
   validatePostPayload,
 } from '@/lib/admin/validate-post-payload';
+import { clearOtherSpotlights } from '@/lib/admin/spotlight-post';
 
 async function fetchKindBySlug(slug: string) {
   const [row] = await db
@@ -128,12 +129,17 @@ export async function PUT(
     await assertCategoriesMatchKind(payload.categories, kind.slug);
 
     await db.transaction(async (tx) => {
+      if (payload.isSpotlight) {
+        await clearOtherSpotlights(tx, postId);
+      }
+
       await tx
         .update(posts)
         .set({
           slug: newSlug,
           status: payload.status,
           featuredImageUrl: payload.featuredImageUrl,
+          isSpotlight: payload.isSpotlight,
           publishedAt: payload.status === 'published' ? publishedAt : null,
           updatedAt: now,
         })
@@ -244,7 +250,7 @@ export async function PUT(
 
     return NextResponse.json({
       success: true,
-      redirectUrl: `/${payload.languageForRedirect}/${payload.postType}/${newSlug}`,
+      redirectUrl: `/${payload.languageForRedirect}/admin/posts/${postId}/edit`,
     });
   } catch (error) {
     const message =
@@ -271,6 +277,7 @@ export async function GET(
         type: posts.type,
         status: posts.status,
         featuredImageUrl: posts.featuredImageUrl,
+        isSpotlight: posts.isSpotlight,
         publishedAt: posts.publishedAt,
       })
       .from(posts)

@@ -43,7 +43,7 @@ export async function MDXContent({ source }: MDXContentProps) {
   }
 
   return (
-    <div className="prose prose-invert max-w-none">
+    <div className="prose prose-slate max-w-none">
       {parts.map((part, index) => {
         if (part.type === 'html') {
           return (

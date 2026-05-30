@@ -10,6 +10,7 @@
   "nav": {
     "home": "Home",
     "posts": "Posts",
+    "sections": "Sections",
     "search": "Search",
     "about": "About",
     "language": "Language"
@@ -19,6 +20,7 @@
     "dashboard": "Dashboard",
     "posts": "Posts",
     "taxonomy": "Taxonomy",
+    "media": "Media library",
     "publicationKinds": "Publication kinds",
     "newPost": "New · {slug}"
   },
@@ -35,6 +37,21 @@
     },
     "posts": {
       "title": "Posts",
+      "libraryLead": "Post library with cover images, filters, and search. Manage assets in the",
+      "mediaLibraryLink": "media library",
+      "mediaLibrary": "Media library",
+      "createNew": "Create new",
+      "searchPlaceholder": "Search title, slug…",
+      "allTypes": "All types",
+      "allStatuses": "All statuses",
+      "statusDraft": "Draft",
+      "statusPublished": "Published",
+      "statusArchived": "Archived",
+      "emptyFiltered": "No posts match your filters.",
+      "spotlight": "Spotlight",
+      "noImage": "No cover image",
+      "readingMinutes": "{n} min",
+      "count": "{count} posts",
       "subtitle": "Create and edit articles. Manage URL segments, chapters, and difficulty under",
       "publicationKindsLink": "Publication kinds",
       "metaLine": "slug: {slug} · {authorLabel}: {author}",
@@ -70,13 +87,17 @@
     "kindsTitle": "Publication kinds",
     "kindsSummary": "URL segments, bilingual labels, and whether kinds support chapters or difficulty.",
     "taxonomyTitle": "Taxonomy",
-    "taxonomySummary": "Categories, tags, and translations that structure the public catalogue."
+    "taxonomySummary": "Categories, tags, and translations that structure the public catalogue.",
+    "mediaTitle": "Media library",
+    "mediaSummary": "Upload and manage images for posts, covers, and spotlight blocks."
   },
   "home": {
     "title": "Block Khoa Học",
     "subtitle": "Notes and short-form science writing",
     "description": "Readable dispatches on ideas, sources worth citing, and entry points into each section of the site.",
     "eyebrow": "Web journal",
+    "spotlightEyebrow": "Featured",
+    "spotlightCta": "Read now",
     "latestHeading": "Recent posts",
     "sectionsHeading": "Sections",
     "sectionsLead": "Browse by content area; some kinds use chapters, others read as a single stream.",

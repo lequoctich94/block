@@ -33,6 +33,7 @@ export type CreateOrUpdatePostPayload = {
   status: PostStatus;
   slug: string;
   featuredImageUrl: string | null;
+  isSpotlight: boolean;
   publishedAt: string | null;
   categories: string[];
   tagIds: string[];
@@ -162,6 +163,8 @@ export function validatePostPayload(
       ? obj.featuredImageUrl.trim()
       : null;
 
+  const isSpotlight = obj.isSpotlight === true;
+
   const publishedAt = typeof obj.publishedAt === 'string' ? obj.publishedAt : null;
 
   const translationsUnknown = obj.translations;
@@ -264,6 +267,7 @@ export function validatePostPayload(
     status,
     slug,
     featuredImageUrl: featuredImageUrl && featuredImageUrl.length > 0 ? featuredImageUrl : null,
+    isSpotlight,
     publishedAt,
     categories,
     tagIds,

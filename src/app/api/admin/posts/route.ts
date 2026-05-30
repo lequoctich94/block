@@ -21,6 +21,7 @@ import {
   parseMaybeDate,
   validatePostPayload,
 } from '@/lib/admin/validate-post-payload';
+import { clearOtherSpotlights } from '@/lib/admin/spotlight-post';
 
 async function fetchActiveKind(slug: string) {
   const [row] = await db
@@ -138,7 +139,13 @@ export async function POST(request: NextRequest) {
 
     await assertCategoriesMatchKind(payload.categories, kind.slug);
 
+    let createdPostId = '';
+
     await db.transaction(async (tx) => {
+      if (payload.isSpotlight) {
+        await clearOtherSpotlights(tx);
+      }
+
       const [post] = await tx
         .insert(posts)
         .values({
@@ -147,12 +154,14 @@ export async function POST(request: NextRequest) {
           status: payload.status,
           authorId: session.userId,
           featuredImageUrl: payload.featuredImageUrl,
+          isSpotlight: payload.isSpotlight,
           publishedAt: payload.status === 'published' ? publishedAt : null,
           updatedAt: now,
         })
         .returning({ id: posts.id });
 
       const postId = post!.id;
+      createdPostId = postId;
 
       await tx.insert(postTranslations).values(
         [
@@ -224,7 +233,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      redirectUrl: `/${payload.languageForRedirect}/${payload.postType}/${payload.slug}`,
+      redirectUrl: `/${payload.languageForRedirect}/admin/posts/${createdPostId}/edit`,
     });
   } catch (error) {
     const message =

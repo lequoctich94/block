@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db/client';
 import { posts, postTranslations, users, categories, tags } from '@/lib/db/schema';
-import { eq, and, desc, sql } from 'drizzle-orm';
+import { eq, and, desc, sql, ne } from 'drizzle-orm';
 
 export async function GET(request: NextRequest) {
   try {
@@ -11,6 +11,7 @@ export async function GET(request: NextRequest) {
     const page = parseInt(searchParams.get('page') || '1');
     const limit = parseInt(searchParams.get('limit') || '10');
     const offset = (page - 1) * limit;
+    const excludePostId = searchParams.get('excludePostId');
 
     // Build query
     let query = db
@@ -39,7 +40,8 @@ export async function GET(request: NextRequest) {
         and(
           eq(posts.status, 'published'),
           eq(postTranslations.language, language as 'vi' | 'en'),
-          type ? eq(posts.type, type) : undefined
+          type ? eq(posts.type, type) : undefined,
+          excludePostId ? ne(posts.id, excludePostId) : undefined,
         )
       )
       .orderBy(desc(posts.publishedAt))
@@ -57,7 +59,8 @@ export async function GET(request: NextRequest) {
         and(
           eq(posts.status, 'published'),
           eq(postTranslations.language, language as 'vi' | 'en'),
-          type ? eq(posts.type, type) : undefined
+          type ? eq(posts.type, type) : undefined,
+          excludePostId ? ne(posts.id, excludePostId) : undefined,
         )
       );
 

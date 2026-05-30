@@ -91,6 +91,7 @@ export default async function AdminPostNewPage({
         slug: '',
         status: 'draft',
         featuredImageUrl: '',
+        isSpotlight: false,
         publishedAt: '',
         categories: [],
         tagIds: [],

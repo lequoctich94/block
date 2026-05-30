@@ -5,6 +5,7 @@ import {
   text,
   timestamp,
   integer,
+  boolean,
   pgEnum,
   unique,
 } from 'drizzle-orm/pg-core';
@@ -30,6 +31,7 @@ export const posts = pgTable('posts', {
     .notNull()
     .references(() => users.id, { onDelete: 'cascade' }),
   featuredImageUrl: text('featured_image_url'),
+  isSpotlight: boolean('is_spotlight').notNull().default(false),
   publishedAt: timestamp('published_at'),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),

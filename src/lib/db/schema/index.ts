@@ -5,3 +5,5 @@ export * from './categories';
 export * from './tags';
 export * from './fiction';
 export * from './slug-redirects';
+export * from './media';
+export * from './post-media-blocks';
