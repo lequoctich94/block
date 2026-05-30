@@ -2,6 +2,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
+import { fontSans, fontSerif } from '@/lib/fonts';
 import '../globals.css';
 
 export function generateStaticParams() {
@@ -27,8 +28,11 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
-      <body>
+    <html
+      lang={locale}
+      className={`${fontSans.variable} ${fontSerif.variable}`}
+    >
+      <body className="min-h-screen font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>

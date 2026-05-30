@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss';
+import defaultTheme from 'tailwindcss/defaultTheme';
 
 const config: Config = {
   content: [
@@ -21,6 +22,8 @@ const config: Config = {
         },
       },
       fontFamily: {
+        sans: ['var(--font-sans)', ...defaultTheme.fontFamily.sans],
+        serif: ['var(--font-serif)', ...defaultTheme.fontFamily.serif],
         mono: ['Fira Code', 'Consolas', 'Monaco', 'monospace'],
       },
       animation: {
