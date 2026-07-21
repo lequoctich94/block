@@ -20,6 +20,7 @@ import {
   listsPlugin,
   markdownShortcutPlugin,
   quotePlugin,
+  tablePlugin,
   thematicBreakPlugin,
   toolbarPlugin,
   type MDXEditorMethods,
@@ -28,6 +29,7 @@ import {
 import '@mdxeditor/editor/style.css';
 import '@/components/admin/mdx-editor/editor-styles.css';
 import { uploadContentImage } from '@/lib/media/upload-content-image';
+import { InsertTableWithSize } from '@/components/admin/mdx-editor/insert-table-with-size';
 
 const InitializedMDXEditor = forwardRef<MDXEditorMethods, MDXEditorProps>(
   function InitializedMDXEditor(props, ref) {
@@ -41,6 +43,7 @@ const InitializedMDXEditor = forwardRef<MDXEditorMethods, MDXEditorProps>(
           markdownShortcutPlugin(),
           linkPlugin(),
           linkDialogPlugin(),
+          tablePlugin(),
           imagePlugin({
             imageUploadHandler: (file) => uploadContentImage(file),
             allowSetImageDimensions: true,
@@ -60,6 +63,7 @@ const InitializedMDXEditor = forwardRef<MDXEditorMethods, MDXEditorProps>(
                 <Separator />
                 <CreateLink />
                 <InsertImage />
+                <InsertTableWithSize />
                 <InsertThematicBreak />
               </DiffSourceToggleWrapper>
             ),

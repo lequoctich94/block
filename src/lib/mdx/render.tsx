@@ -1,6 +1,13 @@
 import { MDXRemote } from 'next-mdx-remote/rsc';
+import remarkGfm from 'remark-gfm';
 import { getMdxComponents } from './components';
 import { processMDXContent } from './process-content';
+
+const mdxOptions = {
+  mdxOptions: {
+    remarkPlugins: [remarkGfm],
+  },
+} as const;
 
 interface MDXContentProps {
   source: string;
@@ -59,6 +66,7 @@ export async function MDXContent({ source }: MDXContentProps) {
             key={index}
             source={part.content}
             components={components}
+            options={mdxOptions}
           />
         );
       })}
