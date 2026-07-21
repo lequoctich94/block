@@ -1,5 +1,17 @@
+import { isValidElement, type ReactNode } from 'react';
 import type { MDXComponents } from 'mdx/types';
+import { CodeExample } from '@/components/mdx/code-example';
 import { MdxImage } from './mdx-image';
+
+function extractText(node: ReactNode): string {
+  if (node == null || typeof node === 'boolean') return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(extractText).join('');
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return extractText(node.props.children);
+  }
+  return '';
+}
 
 /** Not a React hook — merges default MDX elements with overrides. */
 export function getMdxComponents(components: MDXComponents): MDXComponents {
@@ -54,16 +66,11 @@ export function getMdxComponents(components: MDXComponents): MDXComponents {
           </code>
         );
       }
-      // Code blocks are already processed with syntax highlighting
-      return <code className={className}>{children}</code>;
+      return <>{children}</>;
     },
     pre: ({ children }) => {
-      // Pre tag wraps code blocks
-      return (
-        <pre className="bg-terminal-gray border border-terminal-border rounded-lg p-4 overflow-x-auto my-4">
-          {children}
-        </pre>
-      );
+      const code = extractText(children).replace(/\n$/, '');
+      return <CodeExample code={code} />;
     },
     a: ({ href, children }) => (
       <a
@@ -102,7 +109,7 @@ export function getMdxComponents(components: MDXComponents): MDXComponents {
       <tr className="border-b border-terminal-border">{children}</tr>
     ),
     th: ({ children }) => (
-      <th className="px-4 py-2 text-left font-bold text-terminal-green font-mono text-sm">
+      <th className="px-4 py-2 text-left font-bold text-foreground font-mono text-sm">
         {children}
       </th>
     ),

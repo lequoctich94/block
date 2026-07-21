@@ -104,9 +104,8 @@ export const MarkdownContentEditor = forwardRef<
         >
           From media library
         </button>
-        <span className="text-[11px] text-slate-500">
-          Click ảnh rồi kéo góc để đổi kích thước — Save bài viết sẽ lưu{' '}
-          <code className="rounded bg-slate-100 px-1">&lt;img width height&gt;</code>.
+          <span className="text-[11px] text-slate-500">
+          Ảnh: kéo góc để resize. Code: nút Insert Code Block → gõ như textarea.
         </span>
       </div>
 

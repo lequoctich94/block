@@ -6,12 +6,14 @@ import {
   BoldItalicUnderlineToggles,
   CreateLink,
   DiffSourceToggleWrapper,
+  InsertCodeBlock,
   InsertImage,
   InsertThematicBreak,
   ListsToggle,
   MDXEditor,
   Separator,
   UndoRedo,
+  codeBlockPlugin,
   diffSourcePlugin,
   headingsPlugin,
   imagePlugin,
@@ -30,6 +32,7 @@ import '@mdxeditor/editor/style.css';
 import '@/components/admin/mdx-editor/editor-styles.css';
 import { uploadContentImage } from '@/lib/media/upload-content-image';
 import { InsertTableWithSize } from '@/components/admin/mdx-editor/insert-table-with-size';
+import { plainTextCodeEditorDescriptor } from '@/components/admin/mdx-editor/plain-text-code-editor';
 
 const InitializedMDXEditor = forwardRef<MDXEditorMethods, MDXEditorProps>(
   function InitializedMDXEditor(props, ref) {
@@ -44,6 +47,10 @@ const InitializedMDXEditor = forwardRef<MDXEditorMethods, MDXEditorProps>(
           linkPlugin(),
           linkDialogPlugin(),
           tablePlugin(),
+          codeBlockPlugin({
+            defaultCodeBlockLanguage: 'text',
+            codeBlockEditorDescriptors: [plainTextCodeEditorDescriptor],
+          }),
           imagePlugin({
             imageUploadHandler: (file) => uploadContentImage(file),
             allowSetImageDimensions: true,
@@ -64,6 +71,7 @@ const InitializedMDXEditor = forwardRef<MDXEditorMethods, MDXEditorProps>(
                 <CreateLink />
                 <InsertImage />
                 <InsertTableWithSize />
+                <InsertCodeBlock />
                 <InsertThematicBreak />
               </DiffSourceToggleWrapper>
             ),
