@@ -27,6 +27,12 @@
 
 .mdx-admin-editor-content img {
   max-width: 100%;
+  height: auto;
   border-radius: 0.5rem;
   border: 1px solid rgb(226 232 240);
+}
+
+/* Image resize handles (MDXEditor) */
+.mdxeditor [class*='imageResizer'] {
+  z-index: 10;
 }

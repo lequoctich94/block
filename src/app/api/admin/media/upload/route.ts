@@ -42,6 +42,8 @@ export async function POST(request: NextRequest) {
         alt: alt || null,
         mimeType: saved.mimeType,
         size: saved.size,
+        width: saved.width,
+        height: saved.height,
         createdBy: session.userId,
       })
       .returning({

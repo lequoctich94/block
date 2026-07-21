@@ -1,6 +1,6 @@
 'use client';
 
-import type { ForwardedRef } from 'react';
+import { forwardRef } from 'react';
 import {
   BlockTypeSelect,
   BoldItalicUnderlineToggles,
@@ -29,45 +29,48 @@ import '@mdxeditor/editor/style.css';
 import '@/components/admin/mdx-editor/editor-styles.css';
 import { uploadContentImage } from '@/lib/media/upload-content-image';
 
-export default function InitializedMDXEditor({
-  editorRef,
-  ...props
-}: { editorRef: ForwardedRef<MDXEditorMethods> | null } & MDXEditorProps) {
-  return (
-    <MDXEditor
-      plugins={[
-        headingsPlugin(),
-        listsPlugin(),
-        quotePlugin(),
-        thematicBreakPlugin(),
-        markdownShortcutPlugin(),
-        linkPlugin(),
-        linkDialogPlugin(),
-        imagePlugin({
-          imageUploadHandler: (file) => uploadContentImage(file),
-        }),
-        diffSourcePlugin({ viewMode: 'rich-text', diffMarkdown: props.markdown }),
-        toolbarPlugin({
-          toolbarContents: () => (
-            <DiffSourceToggleWrapper>
-              <UndoRedo />
-              <Separator />
-              <BoldItalicUnderlineToggles />
-              <Separator />
-              <BlockTypeSelect />
-              <Separator />
-              <ListsToggle />
-              <Separator />
-              <CreateLink />
-              <InsertImage />
-              <InsertThematicBreak />
-            </DiffSourceToggleWrapper>
-          ),
-        }),
-      ]}
-      contentEditableClassName="mdx-admin-editor-content min-h-[280px] px-4 py-3 font-sans text-sm leading-relaxed text-slate-800"
-      {...props}
-      ref={editorRef}
-    />
-  );
-}
+const InitializedMDXEditor = forwardRef<MDXEditorMethods, MDXEditorProps>(
+  function InitializedMDXEditor(props, ref) {
+    return (
+      <MDXEditor
+        plugins={[
+          headingsPlugin(),
+          listsPlugin(),
+          quotePlugin(),
+          thematicBreakPlugin(),
+          markdownShortcutPlugin(),
+          linkPlugin(),
+          linkDialogPlugin(),
+          imagePlugin({
+            imageUploadHandler: (file) => uploadContentImage(file),
+          }),
+          diffSourcePlugin({ viewMode: 'rich-text' }),
+          toolbarPlugin({
+            toolbarContents: () => (
+              <DiffSourceToggleWrapper options={['rich-text', 'source']}>
+                <UndoRedo />
+                <Separator />
+                <BoldItalicUnderlineToggles />
+                <Separator />
+                <BlockTypeSelect />
+                <Separator />
+                <ListsToggle />
+                <Separator />
+                <CreateLink />
+                <InsertImage />
+                <InsertThematicBreak />
+              </DiffSourceToggleWrapper>
+            ),
+          }),
+        ]}
+        contentEditableClassName="mdx-admin-editor-content min-h-[280px] px-4 py-3 font-sans text-sm leading-relaxed text-slate-800"
+        {...props}
+        ref={ref}
+      />
+    );
+  },
+);
+
+InitializedMDXEditor.displayName = 'InitializedMDXEditor';
+
+export default InitializedMDXEditor;

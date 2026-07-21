@@ -1,8 +1,11 @@
 'use client';
 
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useRef, useState, type FormEvent } from 'react';
 import { FeaturedImagePicker } from '@/components/admin/featured-image-picker';
-import { MarkdownContentEditor } from '@/components/admin/markdown-content-editor';
+import {
+  MarkdownContentEditor,
+  type MarkdownEditorHandle,
+} from '@/components/admin/markdown-content-editor';
 
 type PostStatus = 'draft' | 'published' | 'archived';
 type Language = 'vi' | 'en';
@@ -74,6 +77,7 @@ export function AdminPostForm({
   const [form, setForm] = useState<AdminPostFormInitial>(initial);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const editorRefs = useRef<Record<string, MarkdownEditorHandle | null>>({});
 
   const categoriesSet = useMemo(() => new Set(form.categories), [form.categories]);
   const tagsSet = useMemo(() => new Set(form.tagIds), [form.tagIds]);
@@ -229,6 +233,45 @@ export function AdminPostForm({
     setSubmitting(true);
     try {
       const language = form.locale;
+
+      for (const editor of Object.values(editorRefs.current)) {
+        editor?.syncToForm();
+      }
+
+      const viEditor = editorRefs.current['post-content-vi'];
+      const enEditor = editorRefs.current['post-content-en'];
+
+      const flushedTranslations = {
+        vi: {
+          ...form.translations.vi,
+          content: viEditor ? viEditor.getMarkdown() : form.translations.vi.content,
+        },
+        en: {
+          ...form.translations.en,
+          content: enEditor ? enEditor.getMarkdown() : form.translations.en.content,
+        },
+      };
+
+      const flushedChapters = supportsChapters
+        ? chapters.map((ch, idx) => ({
+            ...ch,
+            translations: {
+              vi: {
+                ...ch.translations.vi,
+                content:
+                  editorRefs.current[`chapter-${idx}-vi`]?.getMarkdown() ??
+                  ch.translations.vi.content,
+              },
+              en: {
+                ...ch.translations.en,
+                content:
+                  editorRefs.current[`chapter-${idx}-en`]?.getMarkdown() ??
+                  ch.translations.en.content,
+              },
+            },
+          }))
+        : [];
+
       const payload = {
         postType: form.postType,
         status: form.status,
@@ -238,8 +281,8 @@ export function AdminPostForm({
         publishedAt: form.publishedAt.trim().length > 0 ? form.publishedAt : null,
         categories: form.categories,
         tagIds: form.tagIds,
-        translations: form.translations,
-        chapters: supportsChapters ? chapters : [],
+        translations: flushedTranslations,
+        chapters: flushedChapters,
         languageForRedirect: language,
       };
 
@@ -429,7 +472,10 @@ export function AdminPostForm({
                     )}
 
                     <MarkdownContentEditor
-                      editorKey={`post-content-${lang}`}
+                      ref={(handle) => {
+                        editorRefs.current[`post-content-${lang}`] = handle;
+                      }}
+                      editorKey={`post-content-${form.postId ?? 'new'}-${lang}`}
                       label="Content (MDX / Markdown)"
                       value={tr.content}
                       onChange={(content) => updateTranslation(lang, 'content', content)}
@@ -560,7 +606,10 @@ export function AdminPostForm({
                           className="w-full px-3 py-2 bg-terminal-gray border border-terminal-border rounded-lg text-foreground font-mono text-sm focus:outline-none focus:border-terminal-green"
                         />
                         <MarkdownContentEditor
-                          editorKey={`chapter-${idx}-${lang}`}
+                          ref={(handle) => {
+                            editorRefs.current[`chapter-${idx}-${lang}`] = handle;
+                          }}
+                          editorKey={`chapter-${form.postId ?? 'new'}-${idx}-${lang}`}
                           value={translation.content}
                           onChange={(content) =>
                             updateChapterTranslation(idx, lang, 'content', content)

@@ -251,6 +251,10 @@ export async function PUT(
     return NextResponse.json({
       success: true,
       redirectUrl: `/${payload.languageForRedirect}/admin/posts/${postId}/edit`,
+      savedContent: {
+        vi: payload.translations.vi.content,
+        en: payload.translations.en.content,
+      },
     });
   } catch (error) {
     const message =

@@ -1,6 +1,13 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react';
 import type { MDXEditorMethods } from '@mdxeditor/editor';
 import {
   MediaLibraryModal,
@@ -8,6 +15,11 @@ import {
 } from '@/components/admin/media-library-modal';
 import { ForwardRefEditor } from '@/components/admin/mdx-editor/forward-ref-editor';
 import { toMarkdownImage } from '@/lib/markdown/insert-at-cursor';
+
+export type MarkdownEditorHandle = {
+  getMarkdown: () => string;
+  syncToForm: () => void;
+};
 
 interface MarkdownContentEditorProps {
   value: string;
@@ -17,21 +29,65 @@ interface MarkdownContentEditorProps {
   uploadAlt?: string;
 }
 
-export function MarkdownContentEditor({
-  value,
-  onChange,
-  editorKey,
-  label,
-  uploadAlt = 'Content image',
-}: MarkdownContentEditorProps) {
+export const MarkdownContentEditor = forwardRef<
+  MarkdownEditorHandle,
+  MarkdownContentEditorProps
+>(function MarkdownContentEditor(
+  { value, onChange, editorKey, label, uploadAlt = 'Content image' },
+  ref,
+) {
   const editorRef = useRef<MDXEditorMethods>(null);
+  const latestMarkdownRef = useRef(value);
+  const [editorMarkdown, setEditorMarkdown] = useState(value);
   const [libraryOpen, setLibraryOpen] = useState(false);
+
+  const loadedEditorKeyRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (loadedEditorKeyRef.current === editorKey) {
+      return;
+    }
+    loadedEditorKeyRef.current = editorKey;
+    latestMarkdownRef.current = value;
+    setEditorMarkdown(value);
+  }, [editorKey, value]);
+
+  const readEditorMarkdown = useCallback((): string => {
+    const fromEditor = editorRef.current?.getMarkdown();
+    if (typeof fromEditor === 'string') {
+      latestMarkdownRef.current = fromEditor;
+      return fromEditor;
+    }
+    return latestMarkdownRef.current;
+  }, []);
+
+  const syncToForm = useCallback(() => {
+    const md = readEditorMarkdown();
+    latestMarkdownRef.current = md;
+    setEditorMarkdown(md);
+    onChange(md);
+  }, [readEditorMarkdown, onChange]);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      getMarkdown: readEditorMarkdown,
+      syncToForm,
+    }),
+    [readEditorMarkdown, syncToForm],
+  );
+
+  const handleEditorChange = (markdown: string) => {
+    latestMarkdownRef.current = markdown;
+    setEditorMarkdown(markdown);
+    onChange(markdown);
+  };
 
   const handleLibraryPick = (item: MediaLibraryItem) => {
     editorRef.current?.insertMarkdown(
       toMarkdownImage(item.url, item.alt ?? uploadAlt),
     );
     setLibraryOpen(false);
+    window.setTimeout(() => syncToForm(), 80);
   };
 
   return (
@@ -48,16 +104,13 @@ export function MarkdownContentEditor({
         >
           From media library
         </button>
-        <span className="text-[11px] text-slate-500">
-          Toolbar supports bold, headings, lists, links, images, and markdown source view.
-        </span>
       </div>
 
       <ForwardRefEditor
         key={editorKey}
         ref={editorRef}
-        markdown={value}
-        onChange={onChange}
+        markdown={editorMarkdown}
+        onChange={handleEditorChange}
       />
 
       <MediaLibraryModal
@@ -69,4 +122,6 @@ export function MarkdownContentEditor({
       />
     </div>
   );
-}
+});
+
+MarkdownContentEditor.displayName = 'MarkdownContentEditor';

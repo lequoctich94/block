@@ -1,6 +1,7 @@
 import { mkdir, writeFile, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { getImageDimensionsFromBuffer } from '@/lib/media/image-dimensions-from-buffer';
 
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 const UPLOADS_ROOT = path.join(PUBLIC_DIR, 'uploads');
@@ -29,6 +30,8 @@ export async function saveUploadedImage(file: File): Promise<{
   url: string;
   size: number;
   mimeType: string;
+  width: number | null;
+  height: number | null;
 }> {
   const mimeType = file.type;
   const ext = extFromMimeType(mimeType);
@@ -39,6 +42,7 @@ export async function saveUploadedImage(file: File): Promise<{
   const arrayBuffer = await file.arrayBuffer();
   const bytes = Buffer.from(arrayBuffer);
   const size = bytes.byteLength;
+  const dimensions = getImageDimensionsFromBuffer(bytes, mimeType);
 
   const prefix = getDatePrefix();
   const filename = `${randomUUID()}.${ext}`;
@@ -54,6 +58,8 @@ export async function saveUploadedImage(file: File): Promise<{
     url: `/uploads/${storageKey.replace(/\\/g, '/')}`,
     size,
     mimeType,
+    width: dimensions?.width ?? null,
+    height: dimensions?.height ?? null,
   };
 }
 

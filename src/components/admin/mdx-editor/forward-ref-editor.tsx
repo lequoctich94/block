@@ -14,7 +14,9 @@ const Editor = dynamic(() => import('@/components/admin/mdx-editor/initialized-m
 });
 
 export const ForwardRefEditor = forwardRef<MDXEditorMethods, MDXEditorProps>(
-  (props, ref) => <Editor {...props} editorRef={ref} />,
+  function ForwardRefEditor(props, ref) {
+    return <Editor {...props} ref={ref} />;
+  },
 );
 
 ForwardRefEditor.displayName = 'ForwardRefEditor';

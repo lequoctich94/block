@@ -1,4 +1,5 @@
 import type { MDXComponents } from 'mdx/types';
+import { MdxImage } from './mdx-image';
 
 /** Not a React hook — merges default MDX elements with overrides. */
 export function getMdxComponents(components: MDXComponents): MDXComponents {
@@ -83,25 +84,7 @@ export function getMdxComponents(components: MDXComponents): MDXComponents {
     hr: () => (
       <hr className="my-8 border-terminal-border" />
     ),
-    img: ({ src, alt }) => {
-      if (!src || typeof src !== 'string') return null;
-      return (
-        <figure className="my-8">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={src}
-            alt={typeof alt === 'string' ? alt : ''}
-            className="w-full rounded-lg border border-slate-200 shadow-sm"
-            loading="lazy"
-          />
-          {typeof alt === 'string' && alt.length > 0 && alt !== 'image' ? (
-            <figcaption className="mt-2 text-center text-sm text-slate-500">
-              {alt}
-            </figcaption>
-          ) : null}
-        </figure>
-      );
-    },
+    img: (props) => <MdxImage {...props} />,
     table: ({ children }) => (
       <div className="overflow-x-auto my-6">
         <table className="min-w-full border border-terminal-border">
