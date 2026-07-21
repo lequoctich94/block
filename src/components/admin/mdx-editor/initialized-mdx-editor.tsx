@@ -43,6 +43,8 @@ const InitializedMDXEditor = forwardRef<MDXEditorMethods, MDXEditorProps>(
           linkDialogPlugin(),
           imagePlugin({
             imageUploadHandler: (file) => uploadContentImage(file),
+            allowSetImageDimensions: true,
+            disableImageResize: false,
           }),
           diffSourcePlugin({ viewMode: 'rich-text' }),
           toolbarPlugin({

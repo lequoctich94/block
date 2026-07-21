@@ -27,12 +27,17 @@
 
 .mdx-admin-editor-content img {
   max-width: 100%;
-  height: auto;
   border-radius: 0.5rem;
   border: 1px solid rgb(226 232 240);
+}
+
+/* Keep explicit resize dimensions; only fall back to auto when height is unset */
+.mdx-admin-editor-content img:not([height]):not([style*='height']) {
+  height: auto;
 }
 
 /* Image resize handles (MDXEditor) */
 .mdxeditor [class*='imageResizer'] {
   z-index: 10;
+  display: block;
 }
