@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Header } from '@/components/layout/header';
 import { PostContent } from '@/components/posts/post-content';
+import { PostViewTracker } from '@/components/posts/post-view-tracker';
 import { ChapterNavigation } from '@/components/fiction/chapter-navigation';
 import { notFound } from 'next/navigation';
 import { getActivePostKindBySlug } from '@/lib/db/resolve-post-kind';
@@ -81,6 +82,7 @@ export default async function KindChapterPage({
 
   return (
     <div className="min-h-screen bg-[#fafaf9] text-slate-900">
+      <PostViewTracker slug={slug} />
       <Header />
       <main className="container mx-auto max-w-4xl px-4 py-14">
         <nav aria-label="Breadcrumb" className="mb-8">

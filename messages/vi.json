@@ -22,6 +22,7 @@
     "taxonomy": "Chuyên mục & thẻ",
     "media": "Thư viện media",
     "publicationKinds": "Loại nội dung",
+    "stats": "Thống kê lượt xem",
     "newPost": "Viết mới · {slug}"
   },
   "postCard": {
@@ -48,12 +49,15 @@
       "statusPublished": "Đã xuất bản",
       "statusArchived": "Lưu trữ",
       "emptyFiltered": "Không có bài phù hợp bộ lọc.",
-      "spotlight": "Nổi bật",
+      "spotlight": "Spotlight",
+      "homeFeatured": "Bài viết nổi bật",
       "noImage": "Chưa có ảnh",
       "readingMinutes": "{n} phút",
+      "views": "{count} lượt xem",
       "count": "{count} bài",
       "subtitle": "Tạo và sửa bài. Cấu hình đường dẫn, chương và độ khó trong mục",
       "publicationKindsLink": "Loại xuất bản",
+      "statsLink": "thống kê lượt xem",
       "metaLine": "Slug: {slug} · {authorLabel}: {author}",
       "empty": "Chưa có bài nào.",
       "edit": "Sửa",
@@ -64,6 +68,26 @@
       "delete": "Xóa",
       "deleting": "Đang xóa…",
       "confirmDelete": "Xóa bài {type} \"{slug}\"? Thao tác này không hoàn tác."
+    },
+    "stats": {
+      "eyebrow": "Thống kê",
+      "title": "Thống kê lượt xem",
+      "lead": "Theo dõi số lần mở bài viết. Xem nhiều nhất tự động theo lượt xem; Nổi bật và Bài viết nổi bật do bạn chọn trong phần sửa bài.",
+      "totalViews": "Tổng lượt xem",
+      "publishedPosts": "Bài đã xuất bản",
+      "allPosts": "Tất cả bài",
+      "columnTitle": "Tiêu đề",
+      "columnType": "Loại",
+      "columnStatus": "Trạng thái",
+      "columnViews": "Lượt xem",
+      "columnPublished": "Ngày xuất bản",
+      "statusDraft": "Nháp",
+      "statusPublished": "Đã xuất bản",
+      "statusArchived": "Lưu trữ",
+      "spotlight": "Spotlight",
+      "homeFeatured": "Bài viết nổi bật",
+      "edit": "Sửa",
+      "empty": "Chưa có bài nào."
     },
     "login": {
       "title": "Đăng nhập",
@@ -89,7 +113,9 @@
     "taxonomyTitle": "Phân loại",
     "taxonomySummary": "Chuyên mục, thẻ và bản dịch dùng trên site công khai.",
     "mediaTitle": "Thư viện media",
-    "mediaSummary": "Upload và quản lý ảnh dùng cho bài viết, ảnh bìa và spotlight."
+    "mediaSummary": "Upload và quản lý ảnh dùng cho bài viết, ảnh bìa và spotlight.",
+    "statsTitle": "Thống kê lượt xem",
+    "statsSummary": "Xem lượt xem từng bài và bài nào được đọc nhiều nhất."
   },
   "home": {
     "title": "Block Khoa Học",
@@ -98,7 +124,9 @@
     "eyebrow": "Ấn phẩm mạng",
     "spotlightEyebrow": "Nổi bật",
     "spotlightCta": "Đọc ngay",
-    "latestHeading": "Bài gần đây",
+    "mostViewedHeading": "Xem nhiều nhất",
+    "featuredArticlesHeading": "Bài viết nổi bật",
+    "latestHeading": "Mới nhất",
     "sectionsHeading": "Chuyên mục",
     "sectionsLead": "Chọn khu vực nội dung; mỗi loại có thể có cấu trúc riêng (ví dụ chương cho truyện / tác phẩm dài).",
     "sectionChapters": "Có phân chương",

@@ -34,6 +34,8 @@ export type CreateOrUpdatePostPayload = {
   slug: string;
   featuredImageUrl: string | null;
   isSpotlight: boolean;
+  isHomeFeatured: boolean;
+  homeFeaturedOrder: number | null;
   publishedAt: string | null;
   categories: string[];
   tagIds: string[];
@@ -164,6 +166,12 @@ export function validatePostPayload(
       : null;
 
   const isSpotlight = obj.isSpotlight === true;
+  const isHomeFeatured = obj.isHomeFeatured === true;
+  const homeFeaturedOrderRaw = obj.homeFeaturedOrder;
+  const homeFeaturedOrder =
+    typeof homeFeaturedOrderRaw === 'number' && Number.isFinite(homeFeaturedOrderRaw)
+      ? Math.floor(homeFeaturedOrderRaw)
+      : null;
 
   const publishedAt = typeof obj.publishedAt === 'string' ? obj.publishedAt : null;
 
@@ -268,6 +276,8 @@ export function validatePostPayload(
     slug,
     featuredImageUrl: featuredImageUrl && featuredImageUrl.length > 0 ? featuredImageUrl : null,
     isSpotlight,
+    isHomeFeatured,
+    homeFeaturedOrder: isHomeFeatured ? homeFeaturedOrder : null,
     publishedAt,
     categories,
     tagIds,

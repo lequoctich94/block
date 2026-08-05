@@ -22,6 +22,7 @@ import {
   validatePostPayload,
 } from '@/lib/admin/validate-post-payload';
 import { clearOtherSpotlights } from '@/lib/admin/spotlight-post';
+import { syncHomeFeatured } from '@/lib/admin/home-featured-post';
 
 async function fetchActiveKind(slug: string) {
   const [row] = await db
@@ -140,6 +141,7 @@ export async function POST(request: NextRequest) {
     await assertCategoriesMatchKind(payload.categories, kind.slug);
 
     let createdPostId = '';
+    let savedPublishedAt: string | null = null;
 
     await db.transaction(async (tx) => {
       if (payload.isSpotlight) {
@@ -155,13 +157,30 @@ export async function POST(request: NextRequest) {
           authorId: session.userId,
           featuredImageUrl: payload.featuredImageUrl,
           isSpotlight: payload.isSpotlight,
-          publishedAt: payload.status === 'published' ? publishedAt : null,
+          isHomeFeatured: false,
+          homeFeaturedOrder: null,
+          publishedAt,
           updatedAt: now,
         })
-        .returning({ id: posts.id });
+        .returning({ id: posts.id, publishedAt: posts.publishedAt });
 
       const postId = post!.id;
       createdPostId = postId;
+      savedPublishedAt = post.publishedAt ? post.publishedAt.toISOString() : null;
+
+      if (payload.isHomeFeatured) {
+        const resolved = await syncHomeFeatured(tx, postId, {
+          isHomeFeatured: payload.isHomeFeatured,
+          homeFeaturedOrder: payload.homeFeaturedOrder,
+        });
+        await tx
+          .update(posts)
+          .set({
+            isHomeFeatured: resolved.isHomeFeatured,
+            homeFeaturedOrder: resolved.homeFeaturedOrder,
+          })
+          .where(eq(posts.id, postId));
+      }
 
       await tx.insert(postTranslations).values(
         [
@@ -234,6 +253,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       redirectUrl: `/${payload.languageForRedirect}/admin/posts/${createdPostId}/edit`,
+      savedPublishedAt,
     });
   } catch (error) {
     const message =

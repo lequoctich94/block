@@ -22,6 +22,7 @@
     "taxonomy": "Taxonomy",
     "media": "Media library",
     "publicationKinds": "Publication kinds",
+    "stats": "View statistics",
     "newPost": "New · {slug}"
   },
   "postCard": {
@@ -49,11 +50,14 @@
       "statusArchived": "Archived",
       "emptyFiltered": "No posts match your filters.",
       "spotlight": "Spotlight",
+      "homeFeatured": "Featured articles",
       "noImage": "No cover image",
       "readingMinutes": "{n} min",
+      "views": "{count} views",
       "count": "{count} posts",
       "subtitle": "Create and edit articles. Manage URL segments, chapters, and difficulty under",
       "publicationKindsLink": "Publication kinds",
+      "statsLink": "view statistics",
       "metaLine": "slug: {slug} · {authorLabel}: {author}",
       "empty": "No posts yet.",
       "edit": "Edit",
@@ -64,6 +68,26 @@
       "delete": "Delete",
       "deleting": "Deleting…",
       "confirmDelete": "Delete {type} post \"{slug}\"? This cannot be undone."
+    },
+    "stats": {
+      "eyebrow": "Analytics",
+      "title": "View statistics",
+      "lead": "Track how often each post is opened. \"Most viewed\" is automatic; spotlight and featured articles are chosen in each post's settings.",
+      "totalViews": "Total views",
+      "publishedPosts": "Published posts",
+      "allPosts": "All posts",
+      "columnTitle": "Title",
+      "columnType": "Type",
+      "columnStatus": "Status",
+      "columnViews": "Views",
+      "columnPublished": "Published",
+      "statusDraft": "Draft",
+      "statusPublished": "Published",
+      "statusArchived": "Archived",
+      "spotlight": "Spotlight",
+      "homeFeatured": "Featured articles",
+      "edit": "Edit",
+      "empty": "No posts yet."
     },
     "login": {
       "title": "Sign in",
@@ -89,7 +113,9 @@
     "taxonomyTitle": "Taxonomy",
     "taxonomySummary": "Categories, tags, and translations that structure the public catalogue.",
     "mediaTitle": "Media library",
-    "mediaSummary": "Upload and manage images for posts, covers, and spotlight blocks."
+    "mediaSummary": "Upload and manage images for posts, covers, and spotlight blocks.",
+    "statsTitle": "View statistics",
+    "statsSummary": "See view counts per post and which articles drive the most traffic."
   },
   "home": {
     "title": "Block Khoa Học",
@@ -98,7 +124,9 @@
     "eyebrow": "Web journal",
     "spotlightEyebrow": "Featured",
     "spotlightCta": "Read now",
-    "latestHeading": "Recent posts",
+    "mostViewedHeading": "Most viewed",
+    "featuredArticlesHeading": "Featured articles",
+    "latestHeading": "Latest",
     "sectionsHeading": "Sections",
     "sectionsLead": "Browse by content area; some kinds use chapters, others read as a single stream.",
     "sectionChapters": "Serialized with chapters",

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Header } from '@/components/layout/header';
 import { PostContent } from '@/components/posts/post-content';
+import { PostViewTracker } from '@/components/posts/post-view-tracker';
 import { ChapterNavigation } from '@/components/fiction/chapter-navigation';
 import { notFound } from 'next/navigation';
 import { getActivePostKindBySlug } from '@/lib/db/resolve-post-kind';
@@ -60,6 +61,7 @@ export default async function KindPostDetailPage({
 
     return (
       <div className="min-h-screen bg-[#fafaf9] text-slate-900">
+        <PostViewTracker slug={slug} />
         <Header />
         <main className="container mx-auto max-w-4xl px-4 py-14">
           <div className="mb-10">
@@ -157,6 +159,7 @@ export default async function KindPostDetailPage({
 
   return (
     <div className="min-h-screen bg-[#fafaf9] text-slate-900">
+      <PostViewTracker slug={slug} />
       <Header />
       <main className="container mx-auto max-w-4xl px-4 py-14">
         <div className="mb-10">
@@ -164,11 +167,6 @@ export default async function KindPostDetailPage({
             <span className="rounded border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-700">
               {post.type}
             </span>
-            {post.translation.difficultyLevel ? (
-              <span className="rounded border border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-700">
-                {post.translation.difficultyLevel}
-              </span>
-            ) : null}
           </div>
           <h1 className="font-serif text-4xl font-medium tracking-tight text-slate-950">
             {post.translation.title}

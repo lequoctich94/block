@@ -28,6 +28,11 @@ const shortcuts = [
     titleKey: 'mediaTitle' as const,
     summaryKey: 'mediaSummary' as const,
   },
+  {
+    href: 'stats',
+    titleKey: 'statsTitle' as const,
+    summaryKey: 'statsSummary' as const,
+  },
 ] as const;
 
 export default async function AdminHomePage({ params }: AdminHomePageProps) {

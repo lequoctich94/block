@@ -9,18 +9,6 @@ import { AdminPostsLibrary } from '@/components/admin/admin-posts-library';
 
 type Locale = 'vi' | 'en';
 
-function difficultyKey(
-  level: string,
-): 'difficultyBeginner' | 'difficultyIntermediate' | 'difficultyAdvanced' | null {
-  if (level === 'beginner' || level === 'intermediate' || level === 'advanced') {
-    return `difficulty${level.charAt(0).toUpperCase()}${level.slice(1)}` as
-      | 'difficultyBeginner'
-      | 'difficultyIntermediate'
-      | 'difficultyAdvanced';
-  }
-  return null;
-}
-
 export default async function AdminPostsListPage({
   params,
 }: {
@@ -30,7 +18,6 @@ export default async function AdminPostsListPage({
   const language = locale as Locale;
   const session = await getAdminSession();
   const t = await getTranslations('admin');
-  const tCard = await getTranslations('postCard');
 
   if (!session) {
     redirect(`/${locale}/admin/login`);
@@ -55,11 +42,13 @@ export default async function AdminPostsListPage({
       status: posts.status,
       featuredImageUrl: posts.featuredImageUrl,
       isSpotlight: posts.isSpotlight,
+      isHomeFeatured: posts.isHomeFeatured,
+      homeFeaturedOrder: posts.homeFeaturedOrder,
+      viewCount: posts.viewCount,
       publishedAt: posts.publishedAt,
       title: postTranslations.title,
       excerpt: postTranslations.excerpt,
       readingTime: postTranslations.readingTime,
-      difficultyLevel: postTranslations.difficultyLevel,
       authorUsername: users.username,
     })
     .from(posts)
@@ -70,12 +59,6 @@ export default async function AdminPostsListPage({
     .innerJoin(users, eq(posts.authorId, users.id))
     .orderBy(desc(posts.createdAt))
     .limit(200);
-
-  const difficultyLabels: Record<string, string> = {
-    beginner: tCard('difficultyBeginner'),
-    intermediate: tCard('difficultyIntermediate'),
-    advanced: tCard('difficultyAdvanced'),
-  };
 
   return (
     <div className="space-y-6">
@@ -100,6 +83,13 @@ export default async function AdminPostsListPage({
             className="font-medium text-slate-900 underline decoration-slate-300 underline-offset-2 hover:decoration-slate-500"
           >
             {t('posts.publicationKindsLink')}
+          </Link>
+          .{' '}
+          <Link
+            href={`/${locale}/admin/stats`}
+            className="font-medium text-slate-900 underline decoration-slate-300 underline-offset-2 hover:decoration-slate-500"
+          >
+            {t('posts.statsLink')}
           </Link>
           .
         </p>
@@ -135,11 +125,6 @@ export default async function AdminPostsListPage({
           ...row,
           status: row.status as 'draft' | 'published' | 'archived',
           publishedAt: row.publishedAt ? row.publishedAt.toISOString() : null,
-          difficultyLevel: row.difficultyLevel
-            ? difficultyKey(row.difficultyLevel as string)
-              ? (row.difficultyLevel as string)
-              : null
-            : null,
         }))}
         kinds={kinds.map((k) => ({
           slug: k.slug,
@@ -157,12 +142,13 @@ export default async function AdminPostsListPage({
           emptyFiltered: t('posts.emptyFiltered'),
           edit: t('posts.edit'),
           spotlight: t('posts.spotlight'),
+          homeFeatured: t('posts.homeFeatured'),
           noImage: t('posts.noImage'),
           readingMinutes: t('posts.readingMinutes'),
+          views: t('posts.views'),
           mediaLibrary: t('posts.mediaLibrary'),
           count: t('posts.count'),
         }}
-        difficultyLabels={difficultyLabels}
       />
     </div>
   );

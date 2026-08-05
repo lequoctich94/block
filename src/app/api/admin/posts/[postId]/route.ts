@@ -20,6 +20,7 @@ import {
   validatePostPayload,
 } from '@/lib/admin/validate-post-payload';
 import { clearOtherSpotlights } from '@/lib/admin/spotlight-post';
+import { syncHomeFeatured } from '@/lib/admin/home-featured-post';
 
 async function fetchKindBySlug(slug: string) {
   const [row] = await db
@@ -128,22 +129,36 @@ export async function PUT(
 
     await assertCategoriesMatchKind(payload.categories, kind.slug);
 
+    let savedPublishedAt: string | null = null;
+
     await db.transaction(async (tx) => {
       if (payload.isSpotlight) {
         await clearOtherSpotlights(tx, postId);
       }
 
-      await tx
+      const homeFeatured = await syncHomeFeatured(tx, postId, {
+        isHomeFeatured: payload.isHomeFeatured,
+        homeFeaturedOrder: payload.homeFeaturedOrder,
+      });
+
+      const [updatedPost] = await tx
         .update(posts)
         .set({
           slug: newSlug,
           status: payload.status,
           featuredImageUrl: payload.featuredImageUrl,
           isSpotlight: payload.isSpotlight,
-          publishedAt: payload.status === 'published' ? publishedAt : null,
+          isHomeFeatured: homeFeatured.isHomeFeatured,
+          homeFeaturedOrder: homeFeatured.homeFeaturedOrder,
+          publishedAt,
           updatedAt: now,
         })
-        .where(eq(posts.id, postId));
+        .where(eq(posts.id, postId))
+        .returning({ publishedAt: posts.publishedAt });
+
+      savedPublishedAt = updatedPost?.publishedAt
+        ? updatedPost.publishedAt.toISOString()
+        : null;
 
       await tx
         .delete(postTranslations)
@@ -251,6 +266,7 @@ export async function PUT(
     return NextResponse.json({
       success: true,
       redirectUrl: `/${payload.languageForRedirect}/admin/posts/${postId}/edit`,
+      savedPublishedAt,
       savedContent: {
         vi: payload.translations.vi.content,
         en: payload.translations.en.content,

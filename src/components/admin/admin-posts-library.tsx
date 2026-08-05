@@ -17,11 +17,13 @@ export type AdminPostListItem = {
   status: 'draft' | 'published' | 'archived';
   featuredImageUrl: string | null;
   isSpotlight: boolean;
+  isHomeFeatured: boolean;
+  homeFeaturedOrder: number | null;
+  viewCount: number;
   publishedAt: string | null;
   title: string;
   excerpt: string | null;
   readingTime: number | null;
-  difficultyLevel: string | null;
   authorUsername: string;
 };
 
@@ -40,12 +42,13 @@ type AdminPostsLibraryProps = {
     emptyFiltered: string;
     edit: string;
     spotlight: string;
+    homeFeatured: string;
     noImage: string;
     readingMinutes: string;
+    views: string;
     mediaLibrary: string;
     count: string;
   };
-  difficultyLabels: Record<string, string>;
 };
 
 const statusStyles: Record<AdminPostListItem['status'], string> = {
@@ -59,7 +62,6 @@ export function AdminPostsLibrary({
   posts,
   kinds,
   labels,
-  difficultyLabels,
 }: AdminPostsLibraryProps) {
   const [query, setQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
@@ -135,80 +137,79 @@ export function AdminPostsLibrary({
         </div>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((post) => {
-            const diffLabel = post.difficultyLevel
-              ? difficultyLabels[post.difficultyLevel]
-              : null;
-
-            return (
-              <li
-                key={post.id}
-                className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-shadow hover:shadow-md"
-              >
-                <div className="relative aspect-[16/10] bg-gradient-to-br from-slate-100 to-slate-200">
-                  {post.featuredImageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={post.featuredImageUrl}
-                      alt=""
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-xs text-slate-400">
-                      {labels.noImage}
-                    </div>
-                  )}
-                  <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                    <span className="rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-700 shadow-sm">
-                      {post.type}
-                    </span>
-                    {post.isSpotlight ? (
-                      <span className="rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white shadow-sm">
-                        {labels.spotlight}
-                      </span>
-                    ) : null}
+          {filtered.map((post) => (
+            <li
+              key={post.id}
+              className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-shadow hover:shadow-md"
+            >
+              <div className="relative aspect-[16/10] bg-gradient-to-br from-slate-100 to-slate-200">
+                {post.featuredImageUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={post.featuredImageUrl}
+                    alt=""
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center text-xs text-slate-400">
+                    {labels.noImage}
                   </div>
+                )}
+                <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                  <span className="rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-700 shadow-sm">
+                    {post.type}
+                  </span>
+                  {post.isSpotlight ? (
+                    <span className="rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white shadow-sm">
+                      {labels.spotlight}
+                    </span>
+                  ) : null}
+                  {post.isHomeFeatured ? (
+                    <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white shadow-sm">
+                      {labels.homeFeatured}
+                      {post.homeFeaturedOrder != null ? ` #${post.homeFeaturedOrder}` : ''}
+                    </span>
+                  ) : null}
+                </div>
+              </div>
+
+              <div className="flex flex-1 flex-col p-4">
+                <div className="mb-2 flex flex-wrap items-center gap-2">
+                  <span
+                    className={`rounded border px-2 py-0.5 text-[11px] font-medium ${statusStyles[post.status]}`}
+                  >
+                    {statusLabel(post.status)}
+                  </span>
+                  <span className="rounded border border-slate-200 px-2 py-0.5 text-[11px] text-slate-600">
+                    {labels.views.replace('{count}', String(post.viewCount))}
+                  </span>
+                  {post.readingTime != null ? (
+                    <span className="ml-auto text-[11px] text-slate-500">
+                      {labels.readingMinutes.replace('{n}', String(post.readingTime))}
+                    </span>
+                  ) : null}
                 </div>
 
-                <div className="flex flex-1 flex-col p-4">
-                  <div className="mb-2 flex flex-wrap items-center gap-2">
-                    <span
-                      className={`rounded border px-2 py-0.5 text-[11px] font-medium ${statusStyles[post.status]}`}
-                    >
-                      {statusLabel(post.status)}
-                    </span>
-                    {diffLabel ? (
-                      <span className="rounded border border-slate-200 px-2 py-0.5 text-[11px] text-slate-600">
-                        {diffLabel}
-                      </span>
-                    ) : null}
-                    {post.readingTime != null ? (
-                      <span className="ml-auto text-[11px] text-slate-500">
-                        {labels.readingMinutes.replace('{n}', String(post.readingTime))}
-                      </span>
-                    ) : null}
-                  </div>
+                <h3 className="line-clamp-2 font-serif text-lg font-medium leading-snug text-slate-900">
+                  {post.title}
+                </h3>
 
-                  <h3 className="line-clamp-2 font-serif text-lg font-medium leading-snug text-slate-900">
-                    {post.title}
-                  </h3>
+                {post.excerpt ? (
+                  <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-slate-600">
+                    {post.excerpt}
+                  </p>
+                ) : (
+                  <div className="flex-1" />
+                )}
 
-                  {post.excerpt ? (
-                    <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-slate-600">
-                      {post.excerpt}
-                    </p>
-                  ) : (
-                    <div className="flex-1" />
-                  )}
-
-                  <p className="mt-3 font-mono text-[11px] text-slate-500">
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                  <p className="truncate text-xs text-slate-500">
                     {post.slug} · @{post.authorUsername}
                   </p>
-
-                  <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-4">
+                  <div className="flex shrink-0 items-center gap-2">
                     <Link
                       href={`/${locale}/admin/posts/${post.id}/edit`}
-                      className="flex-1 rounded-lg border border-slate-200 bg-[#fafaf9] px-3 py-2 text-center text-sm font-medium text-slate-800 transition-colors hover:border-slate-300 hover:bg-white"
+                      className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50"
                     >
                       {labels.edit}
                     </Link>
@@ -220,9 +221,9 @@ export function AdminPostsLibrary({
                     />
                   </div>
                 </div>
-              </li>
-            );
-          })}
+              </div>
+            </li>
+          ))}
         </ul>
       )}
     </div>

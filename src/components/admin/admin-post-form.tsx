@@ -41,6 +41,8 @@ type AdminPostFormInitial = {
   status: PostStatus;
   featuredImageUrl: string;
   isSpotlight: boolean;
+  isHomeFeatured: boolean;
+  homeFeaturedOrder: number | null;
   publishedAt: string;
   categories: string[];
   tagIds: string[];
@@ -278,6 +280,8 @@ export function AdminPostForm({
         slug: form.slug,
         featuredImageUrl: form.featuredImageUrl.trim().length > 0 ? form.featuredImageUrl : null,
         isSpotlight: form.isSpotlight,
+        isHomeFeatured: form.isHomeFeatured,
+        homeFeaturedOrder: form.isHomeFeatured ? form.homeFeaturedOrder : null,
         publishedAt: form.publishedAt.trim().length > 0 ? form.publishedAt : null,
         categories: form.categories,
         tagIds: form.tagIds,
@@ -369,10 +373,11 @@ export function AdminPostForm({
               Published at (when live)
             </label>
             <input
+              type="datetime-local"
               value={form.publishedAt}
               onChange={(ev) => setField('publishedAt', ev.target.value)}
               className="w-full px-3 py-2 bg-terminal-gray border border-terminal-border rounded-lg text-foreground font-mono text-sm focus:outline-none focus:border-terminal-green"
-              placeholder="2026-03-20T12:00"
+              step={60}
             />
           </div>
 
@@ -386,12 +391,66 @@ export function AdminPostForm({
             />
             <div>
               <label htmlFor="isSpotlight" className="block text-sm font-medium text-slate-800">
-                Homepage spotlight
+                Spotlight
               </label>
               <p className="mt-1 text-xs text-slate-600">
-                Show this post as the large featured block on the homepage. Only one post can be
-                spotlight at a time; must be published to appear publicly.
+                Show this post as the large hero block at the very top of the homepage. Only one
+                spotlight post can be active at a time.
               </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 md:col-span-2">
+            <input
+              id="isHomeFeatured"
+              type="checkbox"
+              checked={form.isHomeFeatured}
+              onChange={(ev) => {
+                const checked = ev.target.checked;
+                setForm((prev) => ({
+                  ...prev,
+                  isHomeFeatured: checked,
+                  homeFeaturedOrder: checked ? prev.homeFeaturedOrder : null,
+                }));
+              }}
+              className="mt-1 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-400"
+            />
+            <div className="flex-1">
+              <label
+                htmlFor="isHomeFeatured"
+                className="block text-sm font-medium text-slate-800"
+              >
+                Bai viet noi bat
+              </label>
+              <p className="mt-1 text-xs text-slate-600">
+                Show this post in the 4-item section below &quot;Xem nhieu nhat&quot; on the
+                homepage.
+              </p>
+              {form.isHomeFeatured ? (
+                <div className="mt-3">
+                  <label
+                    htmlFor="homeFeaturedOrder"
+                    className="mb-1 block text-xs font-medium text-slate-600"
+                  >
+                    Display order (1–4, left to right)
+                  </label>
+                  <select
+                    id="homeFeaturedOrder"
+                    value={form.homeFeaturedOrder ?? ''}
+                    onChange={(ev) => {
+                      const value = ev.target.value;
+                      setField('homeFeaturedOrder', value === '' ? null : Number(value));
+                    }}
+                    className="w-full max-w-xs rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-slate-400 focus:outline-none"
+                  >
+                    <option value="">Auto (next free slot)</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

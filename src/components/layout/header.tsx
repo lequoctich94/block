@@ -211,6 +211,13 @@ export function Header() {
                   >
                     {th('publicationKinds')}
                   </Link>
+                  <Link
+                    href={`/${locale}/admin/stats`}
+                    onClick={() => setAdminOpen(false)}
+                    className="block rounded-md px-3 py-2 text-sm text-slate-800 transition-colors hover:bg-slate-100"
+                  >
+                    {th('stats')}
+                  </Link>
                   {kinds.map((k) => (
                     <Link
                       key={`new-${k.slug}`}

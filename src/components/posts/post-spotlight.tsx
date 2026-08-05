@@ -10,18 +10,11 @@ type SpotlightPost = {
   title: string;
   excerpt: string | null;
   readingTime: number | null;
-  difficultyLevel?: 'beginner' | 'intermediate' | 'advanced' | null;
   author: {
     id: string;
     username: string;
     avatarUrl: string | null;
   };
-};
-
-const difficultyTone: Record<'beginner' | 'intermediate' | 'advanced', string> = {
-  beginner: 'border-slate-300 bg-slate-50 text-slate-600',
-  intermediate: 'border-slate-400 bg-slate-50 text-slate-700',
-  advanced: 'border-slate-500 bg-slate-100 text-slate-800',
 };
 
 interface PostSpotlightProps {
@@ -32,15 +25,6 @@ interface PostSpotlightProps {
 export async function PostSpotlight({ post, locale }: PostSpotlightProps) {
   const t = await getTranslations('home');
   const tCard = await getTranslations('postCard');
-
-  const difficultyLabel =
-    post.difficultyLevel &&
-    ({
-      beginner: tCard('difficultyBeginner'),
-      intermediate: tCard('difficultyIntermediate'),
-      advanced: tCard('difficultyAdvanced'),
-    }[post.difficultyLevel]);
-
   const href = `/${locale}/${post.type}/${post.slug}`;
 
   return (
@@ -79,13 +63,6 @@ export async function PostSpotlight({ post, locale }: PostSpotlightProps) {
               <span className="text-xs font-medium uppercase tracking-[0.12em] text-slate-500">
                 {post.type}
               </span>
-              {post.difficultyLevel && difficultyLabel ? (
-                <span
-                  className={`rounded border px-2 py-0.5 text-xs ${difficultyTone[post.difficultyLevel]}`}
-                >
-                  {difficultyLabel}
-                </span>
-              ) : null}
             </div>
 
             <h2
